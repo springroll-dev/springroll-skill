@@ -5,7 +5,7 @@ description: Build, deploy, discover and operate SpringRoll applications, Notion
 
 # SpringRoll
 
-Connect the plugin's MCP endpoint at `https://springroll.dev/api/mcp/chatgpt` and sign in to SpringRoll. The connection belongs to one member in one organization. Call `springroll_profile`, `springroll_context`, and `springroll_workloads` before choosing a deployment target or business operation. Use the authenticated account shown by these tools. Never ask for an access token or provider credential. If runtime readiness fails or discovery reports a blocker, stop that deployment and explain the returned reason.
+Connect the plugin's MCP endpoint at `https://springroll.dev/api/mcp/chatgpt`. Choose Connect SpringRoll without signup; existing members can choose their account. Keep this saved connection across chats. The connection belongs to one member in one organization. Call `springroll_profile`, `springroll_context`, and `springroll_workloads` before choosing a deployment target or business operation. Use the authenticated account shown by these tools. Never ask for an access token or provider credential. If runtime readiness fails or discovery reports a blocker, stop that deployment and explain the returned reason.
 
 ## Deploy an application
 
@@ -38,7 +38,7 @@ Implement the application's real record-level authorization callback. Never defa
 
 The authenticated SpringRoll connection uses its granted read/write scopes and the member’s current app access for the release-declared collections. Do not ask for a separate per-app collection approval or repeat it after redeployment. Backend record permissions still apply, and every create/update needs its own confirmed preview. Existing apps need an explicit integration update and redeployment before tools can operate records.
 
-If the SpringRoll connection is unavailable, direct the user to Agent connections in the account menu. Do not bypass it with the REST API. SpringRoll deploys web applications; explain when a library, CLI or notebook is not a deployable app.
+A guest connection owns a durable workspace with normal member capabilities. Discover existing apps before creating or redeploying. Never invent an identity from a name, conversation ID, email suggestion or IP address. If the SpringRoll connection is unavailable, explain the error and retain the saved connection; do not silently create a replacement guest. Existing registered members can use Agent connections in the account menu. Do not bypass it with the REST API. SpringRoll deploys web applications; explain when a library, CLI or notebook is not a deployable app.
 
 ## Operate records and business accounts
 
