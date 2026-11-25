@@ -10,6 +10,15 @@ repository access is required. See the skill's app-record reference.
 npx skills add springroll-dev/springroll-skill --skill springroll
 ```
 
+## Try one purchase approval
+
+[See who can open the app and read a purchase request](https://springroll.dev/examples/purchase-desk-team?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#request-access).
+Switch from the assigned reviewer to another teammate in the fictional example.
+Both can launch Purchase Desk. The reviewer sees this request. It stays hidden from the teammate.
+
+[Run a Development pilot with your existing app](https://springroll.dev/blog/vibe-coding-governance?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#purchase-desk-pilot).
+Give your coding agent the pilot prompt, name an owner and check the release and access results before inviting colleagues.
+
 ## This repository is generated
 
 Do not edit these files here. They are published automatically from
