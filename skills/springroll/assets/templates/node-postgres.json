@@ -2,7 +2,7 @@
   "version": 1,
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
-    "sha256": "c7d474f63a7b45374b0e4074571eeff5beddfce3875d10aeddd771214a4a5c59"
+    "sha256": "8911f294731bc2936c035f3ff3f1f33e3afbcf39698e8c7aa8c6c21636b4c5af"
   },
   "manifest": {
     "apiVersion": "springboard.dev/v1alpha1",
