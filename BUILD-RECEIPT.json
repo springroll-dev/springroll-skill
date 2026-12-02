@@ -2,7 +2,7 @@
   "version": 1,
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
-    "sha256": "8911f294731bc2936c035f3ff3f1f33e3afbcf39698e8c7aa8c6c21636b4c5af"
+    "sha256": "ae0283b6a16e197e0e4b2af5e6532bf857ec2821e33b670d05cba5b7e34e6c3f"
   },
   "files": {
     ".codex-plugin/plugin.json": "9560d4e22f3bc9935735172cbb83671c808f28f6632b08cf39fd8f37f28a9a4c",
@@ -11,12 +11,12 @@
     "assets/icon.png": "033d47e5df865fac0d0478a283c8431846103c65ade098256b7c751e6c6b7333",
     "assets/logo.png": "623662b22393666178c1ad6f70d3a73c83363d2f49aee1b9ad9830530636e6cf",
     "skills/springroll/SKILL.md": "1f00da00490e193c0f5b78014268b715a9bf25aa36101297c3bdac03bc63e337",
-    "skills/springroll/assets/sdk/springroll-chat-actions-0.1.0.tgz": "8911f294731bc2936c035f3ff3f1f33e3afbcf39698e8c7aa8c6c21636b4c5af",
-    "skills/springroll/assets/templates/docker-postgres.json": "5a47c639c1e1f8a8a5e8e1f29a622dcbc00d0f2257a33d680c95bd97df4cd517",
-    "skills/springroll/assets/templates/next-postgres.json": "adfbaa5616029e7f2a8cf190e808a67a0fcfcc41665207d065d2aff71001774a",
-    "skills/springroll/assets/templates/node-postgres.json": "303ce52374d280fb496afd049e5b8e43f944702372b59090844ba3da6766f088",
-    "skills/springroll/assets/templates/node-redis.json": "a779fbc7e34e8e16b00ee40fff6374d196c5e2fb25a9b0201675b82d2b65086f",
-    "skills/springroll/assets/templates/worker-d1.json": "e3e40dd9ee0854922e9ca5f4c3aeb47dfa25d9ffba1f354e44dfce240e197f39",
+    "skills/springroll/assets/sdk/springroll-chat-actions-0.1.0.tgz": "ae0283b6a16e197e0e4b2af5e6532bf857ec2821e33b670d05cba5b7e34e6c3f",
+    "skills/springroll/assets/templates/docker-postgres.json": "77c8a93bf4e52da7cd4f01081898759b56260e5ae22fbf47b1a89866b67059b9",
+    "skills/springroll/assets/templates/next-postgres.json": "b197e497c71eecebd5751e247fee1fc04944698c096837d467101dccdce9eb6d",
+    "skills/springroll/assets/templates/node-postgres.json": "8e9004290cadae897161be0b768a187e69508ebad6de1a2482b2da2ad1a57097",
+    "skills/springroll/assets/templates/node-redis.json": "312fad3204845410d7ea5cf523c5f57a3a76a8402b498c08ee733b4e00798463",
+    "skills/springroll/assets/templates/worker-d1.json": "18a46c2107b0f73985af1b7c526347ebfa25471f18b3c2307c16c50b513804b4",
     "skills/springroll/references/app-records.md": "3d02218f9a94303f91c495281ff630fbda5b92bed08c9019a6957fee4734eb48",
     "skills/springroll/scripts/create-app.mjs": "3ba174203e3dfaac309dfdb5bc8ff2d3142bae4ecabd2f35f1ee5c34485b7edb"
   }
