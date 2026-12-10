@@ -1,13 +1,13 @@
 {
   "name": "springroll",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build, deploy and operate SpringRoll apps, Notion items and Salesforce Tasks with confirmed changes.",
   "author": {
     "name": "SpringRoll",
     "email": "hello@springroll.dev",
     "url": "https://springroll.dev"
   },
-  "homepage": "https://springroll.dev/docs",
+  "homepage": "https://springroll.dev/docs/api#mcp-setup",
   "keywords": [
     "deployment",
     "internal-tools",
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "SpringRoll",
     "shortDescription": "Deploy and manage your apps",
-    "longDescription": "Connect your SpringRoll organization to deploy supported Vercel and Cloudflare workloads, inspect application-bound Postgres, Redis and storage, operate approved app records, and read or prepare changes to Notion items and Salesforce Tasks. Confirm every change in SpringRoll.",
+    "longDescription": "Connect your SpringRoll organization to deploy supported Vercel and Cloudflare workloads, inspect application-bound Postgres, Redis and storage, operate approved app records, and read or prepare changes to Notion items and Salesforce Tasks. Review each exact proposal, then follow its confirmed operation to a receipt.",
     "developerName": "SpringRoll",
     "category": "Developer Tools",
     "capabilities": [
@@ -31,7 +31,7 @@
     "privacyPolicyURL": "https://springroll.dev/privacy",
     "termsOfServiceURL": "https://springroll.dev/terms",
     "defaultPrompt": [
-      "Deploy this project to SpringRoll development.",
+      "Which SpringRoll workspace is connected, and which apps can I open?",
       "Check whether this app can move to production.",
       "Show the current SpringRoll deployment state."
     ],

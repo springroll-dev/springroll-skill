@@ -1,6 +1,7 @@
 # SpringRoll skill
 
-Reusable skill for the complete SpringRoll MCP control plane.
+Use a coding agent to inspect AI-built applications in SpringRoll, prepare
+deployments for review and follow confirmed operations to a receipt.
 
 Includes the versioned app-record SDK and editable Next.js, Node,
 Docker, Redis and Cloudflare D1 templates. No SpringRoll source
@@ -9,6 +10,11 @@ repository access is required. See the skill's app-record reference.
 ```bash
 npx skills add springroll-dev/springroll-skill --skill springroll
 ```
+
+The skill expects the proposal tools at `https://springroll.dev/api/mcp/chatgpt`.
+After installing the skill, connect its MCP server with OAuth. Ask which
+workspace is connected and which apps you can open. A workspace can have
+zero apps. [Client setup and recovery](https://springroll.dev/docs/api#mcp-setup).
 
 ## Try one purchase approval
 
