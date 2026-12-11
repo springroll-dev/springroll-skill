@@ -1,41 +1,55 @@
-# SpringRoll skill
+# SpringRoll for Claude Code and Codex
 
-Use a coding agent to inspect AI-built applications in SpringRoll, prepare
-deployments for review and follow confirmed operations to a receipt.
+Find apps in your SpringRoll App Portal, inspect deployment health and prepare a governed change for review. The plugin includes the SpringRoll skill, public HTTPS MCP connection and app-record templates.
 
-Includes the versioned app-record SDK and editable Next.js, Node,
-Docker, Redis and Cloudflare D1 templates. No SpringRoll source
-repository access is required. See the skill's app-record reference.
+## Install in Claude Code
 
-```bash
+Run these commands in your terminal. Each person connects their own SpringRoll workspace.
+
+```sh
+claude plugin marketplace add springroll-dev/springroll-skill
+claude plugin install springroll@springroll-dev
+claude plugin list
+```
+
+Start a new Claude Code session. Check for `springroll@springroll-dev` in the plugin list and `/springroll:springroll` in the session. Open `/mcp`, choose the SpringRoll plugin server and authenticate in your browser. For a team project, sign in with your existing member account and choose the workspace that owns the app. “Connect SpringRoll” on the guest screen opens a personal workspace.
+
+> Which SpringRoll workspace is connected? Show my role and the apps I can open.
+
+An empty App Portal can be a successful connection. Check the workspace name, then ask a teammate to share an app or prepare your first deployment. For an existing project, ask “What happened to the last deployment in Development? Give me the next step and the SpringRoll link.”
+
+## Update or reconnect
+
+```sh
+claude plugin marketplace update springroll-dev
+claude plugin update springroll@springroll-dev
+claude plugin list
+```
+
+Start a fresh session to load the update. If you previously installed the standalone skill, the plugin command is `/springroll:springroll`. Keep your existing workspace and authenticate the new plugin connection. If sign-in expires or the workspace is wrong, use `/mcp` to reconnect the plugin server and choose your workspace again. A role restriction needs a workspace owner. Reconnecting alone cannot change your role.
+
+## Connect in Claude chat
+
+In Customize → Connectors, add a custom web connector named **SpringRoll** with the URL below. After Claude checks the URL, select **Sign in when needed** and **Use Claude’s published identity**. Choose **Add** and complete SpringRoll consent. In an organization, an owner may first need to enable it. Connect as yourself, enable SpringRoll in the conversation and try the workspace question above. The connector updates on the server. Reconnect when permissions change. [Claude setup and troubleshooting](https://springroll.dev/docs/claude-custom-connector)
+
+```text
+https://springroll.dev/api/mcp/chatgpt
+```
+
+Claude and Codex use this same endpoint for proposals. The separate `/api/mcp` endpoint serves general coding-agent tools. Clients that show text receive deployment status, next steps and authorized links. To make a change, review the exact proposal and follow the operation to its receipt. Check the resulting deployment before opening the app. Governance approvals go to the designated human reviewer.
+
+## Codex and standalone skills
+
+```sh
 npx skills add springroll-dev/springroll-skill --skill springroll
 ```
 
-The skill expects the proposal tools at `https://springroll.dev/api/mcp/chatgpt`.
-After installing the skill, connect its MCP server with OAuth. Ask which
-workspace is connected and which apps you can open. A workspace can have
-zero apps. [Client setup and recovery](https://springroll.dev/docs/api#mcp-setup).
+When installing only the skill, configure the proposal endpoint above separately. For an existing general MCP connection, use a distinct name for the proposal connection. [Client setup and recovery](https://springroll.dev/docs/api#mcp-setup)
 
-## Try one purchase approval
+The packaged skill includes an SDK and editable Next.js, Node, Docker, Redis and Cloudflare D1 templates. [App-record reference](skills/springroll/references/app-records.md)
 
-[See who can open the app and read a purchase request](https://springroll.dev/examples/purchase-desk-team?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#request-access).
-Switch from the assigned reviewer to another teammate in the fictional example.
-Both can launch Purchase Desk. The reviewer sees this request. It stays hidden from the teammate.
+Try a purchase approval in the fictional Purchase Desk example. Switch between the assigned reviewer and another teammate to see how record access changes. [Try the example](https://springroll.dev/examples/purchase-desk-team?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#request-access)
 
-[Run a Development pilot with your existing app](https://springroll.dev/blog/vibe-coding-governance?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#purchase-desk-pilot).
-Give your coding agent the pilot prompt, name an owner and check the release and access results before inviting colleagues.
+For a Development pilot with your existing app, give your coding agent the pilot prompt, name an owner and check the release and access results before inviting colleagues. [Run the pilot](https://springroll.dev/blog/vibe-coding-governance?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#purchase-desk-pilot)
 
-## This repository is generated
-
-Do not edit these files here. They are published automatically from
-the SpringRoll application repository, which is the source of truth,
-and any change made directly to this repository is overwritten by the
-next publish.
-
-The skill's prose is governed by that repository's copy gate, which is
-the reason authorship lives there: an agent reads a skill verbatim and
-repeats its sentences to a person, so the document answers to the same
-rules as any page the product renders.
-
-To change the skill, change it in the application repository and merge
-to `main`. Publication follows automatically.
+SpringRoll generates this repository from the application release workflow. [Claude reviewer guide](CLAUDE-REVIEW.md) · [Support](https://springroll.dev/contact) · [Privacy](https://springroll.dev/privacy) · [Terms](https://springroll.dev/terms)

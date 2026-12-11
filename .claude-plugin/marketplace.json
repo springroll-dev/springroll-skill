@@ -1,0 +1,15 @@
+{
+  "name": "springroll-dev",
+  "description": "SpringRoll tools for application governance and the App Portal.",
+  "owner": {
+    "name": "SpringRoll",
+    "email": "hello@springroll.dev"
+  },
+  "plugins": [
+    {
+      "name": "springroll",
+      "source": "./",
+      "description": "Find apps in the SpringRoll App Portal, inspect deployments and prepare exact changes for review from Claude Code."
+    }
+  ]
+}

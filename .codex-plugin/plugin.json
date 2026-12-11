@@ -1,6 +1,6 @@
 {
   "name": "springroll",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Build, deploy and operate SpringRoll apps, Notion items and Salesforce Tasks with confirmed changes.",
   "author": {
     "name": "SpringRoll",

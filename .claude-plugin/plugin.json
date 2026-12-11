@@ -1,0 +1,23 @@
+{
+  "name": "springroll",
+  "version": "1.2.0",
+  "description": "Find apps in the SpringRoll App Portal, inspect deployments and prepare exact changes for review from Claude Code.",
+  "homepage": "https://springroll.dev/docs/claude-code-mcp-servers",
+  "privacyPolicyUrl": "https://springroll.dev/privacy",
+  "repository": "https://github.com/springroll-dev/springroll-skill",
+  "author": {
+    "name": "SpringRoll",
+    "email": "hello@springroll.dev"
+  },
+  "keywords": [
+    "deployment",
+    "internal-tools",
+    "app-portal",
+    "governance",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": [
+    "./skills/springroll"
+  ]
+}
