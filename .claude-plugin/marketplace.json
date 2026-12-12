@@ -1,6 +1,6 @@
 {
   "name": "springroll-dev",
-  "description": "SpringRoll tools for application governance and the App Portal.",
+  "description": "Turn an AI-built prototype into an internal app your team can use, manage and improve together.",
   "owner": {
     "name": "SpringRoll",
     "email": "hello@springroll.dev"
@@ -9,7 +9,7 @@
     {
       "name": "springroll",
       "source": "./",
-      "description": "Find apps in the SpringRoll App Portal, inspect deployments and prepare exact changes for review from Claude Code."
+      "description": "Turn an AI prototype into a company app from Claude Code. Deploy it, share it through the App Portal and review changes with your team."
     }
   ]
 }

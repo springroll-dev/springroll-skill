@@ -4,7 +4,7 @@
 
 **SpringRoll** · Development tools · Suggested slug `springroll`
 
-Find apps in the SpringRoll App Portal, inspect deployment failures and prepare governed changes for review.
+Turn an AI-built prototype into an internal app your team can use, manage and improve together. Check the workspace, review a deployment and share a link through the App Portal.
 
 Connect one SpringRoll workspace to Claude over MCP. Find an application your membership can open, check its release and environment, or inspect a failed deployment. Prepare a deployment or lifecycle change, review the exact proposal and track the confirmed operation. A policy approval goes to a human reviewer. Use the authorized App Portal link to open a ready application.
 

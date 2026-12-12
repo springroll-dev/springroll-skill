@@ -1,11 +1,13 @@
 ---
 name: springroll
-description: Build, deploy, discover and operate SpringRoll applications, Notion items and Salesforce Tasks from Claude Code, ChatGPT or Codex. Use for SpringRoll workload deployment, resource inspection, lifecycle changes, and approved application records. Requires the SpringRoll connection.
+description: Turn AI prototypes into company software with Claude Code, ChatGPT or Codex. Deploy an internal app, share it with colleagues and manage approved Notion items and Salesforce Tasks. Use for SpringRoll workload deployment, resource inspection, lifecycle changes, and approved application records. Requires the SpringRoll connection.
 ---
 
 # SpringRoll
 
-Connect the plugin's MCP endpoint at `https://springroll.dev/api/mcp/chatgpt`. Choose Connect SpringRoll without signup; existing members can choose their account. Keep this saved connection across chats. The connection belongs to one member in one organization. Call `springroll_profile`, `springroll_context`, and `springroll_workloads` before choosing a deployment target or business operation. Use the authenticated account shown by these tools. Never ask for an access token or provider credential. If runtime readiness fails or discovery reports a blocker, stop that deployment and explain the returned reason.
+Turn an AI-built prototype into an internal app your team can use, manage and improve together. Always distinguish a completed build from permission to open the app. After deployment, explain how a colleague can request access and verify a real task through the App Portal. Data access requires separate approval.
+
+Connect the plugin's MCP endpoint at `https://springroll.dev/api/mcp/chatgpt`. For a team app, sign in and choose the company workspace that will own the app. Confirm the workspace, owner, target environment and intended audience with the user. For a personal trial, choose Connect SpringRoll without signup. Keep this saved connection across chats. The connection belongs to one member in one organization. Call `springroll_profile`, `springroll_context`, and `springroll_workloads` before choosing a deployment target or business operation. Use the authenticated account shown by these tools. Never ask for an access token or provider credential. If runtime readiness fails or discovery reports a blocker, stop that deployment and explain the returned reason.
 
 For a connection check, call `springroll_context` first. Name the workspace, member role and connection scopes. In Claude Code open /mcp to authenticate the plugin server. In Claude chat connect SpringRoll in Customize, Connectors, then enable it in the conversation. Use `springroll_apps` for apps the member can open and `springroll_manageable_apps` for app projects. An empty list can be a successful read. For a missing app, check the workspace and ask its owner for access. For a missing scope, request only the permission for this task. If your client is configured for `/api/mcp`, keep that connection for general control-plane tools and add the plugin endpoint above for proposal tools. [Client setup and recovery](https://springroll.dev/docs/api#mcp-setup).
 

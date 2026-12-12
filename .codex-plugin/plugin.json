@@ -1,7 +1,7 @@
 {
   "name": "springroll",
   "version": "1.2.0",
-  "description": "Find internal apps in your SpringRoll workspace, inspect deployments and review changes to AI-built applications.",
+  "description": "Turn AI-built prototypes into company apps. Deploy, share and manage your team's tools with confirmed changes.",
   "author": {
     "name": "SpringRoll",
     "email": "hello@springroll.dev",
@@ -18,8 +18,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SpringRoll",
-    "shortDescription": "Review app deployments",
-    "longDescription": "Open internal apps from your team's App Portal. Inspect a release, see what a failed build recorded and prepare a supported deployment to Vercel or Cloudflare. Review the app, workspace, environment and consequences before confirming a change. Follow its status to the result. Workspace permissions also govern access to app resources, application records and linked Notion or Salesforce accounts.",
+    "shortDescription": "Turn AI prototypes into team apps",
+    "longDescription": "Bring an AI-built app to your company workspace. Choose who can open it in the App Portal and request approved company data. Deploy supported Vercel and Cloudflare workloads, inspect application-bound Postgres, Redis and storage, operate approved app records, and read or prepare changes to Notion items and Salesforce Tasks. Review each exact proposal, then follow its confirmed operation to a receipt.",
     "developerName": "SpringRoll",
     "category": "Developer Tools",
     "capabilities": [
@@ -33,7 +33,7 @@
     "defaultPrompt": [
       "Show my workspace and the apps I can open.",
       "Explain why my latest deployment failed.",
-      "Prepare a staged deployment for my review."
+      "Help me take this prototype to production for my team. Show the plan before deploying."
     ],
     "brandColor": "#E4610F",
     "composerIcon": "./assets/icon.png",

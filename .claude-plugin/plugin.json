@@ -1,7 +1,7 @@
 {
   "name": "springroll",
   "version": "1.2.0",
-  "description": "Find apps in the SpringRoll App Portal, inspect deployments and prepare exact changes for review from Claude Code.",
+  "description": "Turn an AI prototype into a company app from Claude Code. Deploy it, share it through the App Portal and review changes with your team.",
   "homepage": "https://springroll.dev/docs/claude-code-mcp-servers",
   "privacyPolicyUrl": "https://springroll.dev/privacy",
   "repository": "https://github.com/springroll-dev/springroll-skill",

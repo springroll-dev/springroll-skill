@@ -1,6 +1,8 @@
-# SpringRoll for Claude Code and Codex
+# SpringRoll for ChatGPT, Claude Code and Codex
 
-Find apps in your SpringRoll App Portal, inspect deployment health and prepare a governed change for review. The plugin includes the SpringRoll skill, public HTTPS MCP connection and app-record templates.
+Turn an AI-built prototype into an internal app your team can use, manage and improve together.
+
+Deploy your project in a company workspace, review changes and share it with colleagues through the App Portal. The plugin includes the SpringRoll skill, public HTTPS MCP connection and app-record templates.
 
 ## Install in Claude Code
 
