@@ -1,5 +1,7 @@
 {
   "version": 1,
+  "pluginVersion": "1.2.0",
+  "sourceCommit": "e624b635f63a4571b3300c5208f1f9c7e07ba234",
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
     "sha256": "c65a7de369241169e326dbb5cc136eab0e060e8cbcef105b7212993f8f9a7557"
@@ -7,12 +9,11 @@
   "files": {
     ".claude-plugin/marketplace.json": "c18ed86be4d657e8bb7291042db2057722e45eb11df1a62808d7a4948e32496a",
     ".claude-plugin/plugin.json": "9259355f178185da873ad6977681492705ee7be7460bc2b4d7b46ccaaf5ea58c",
-    ".codex-plugin/plugin.json": "f19a48948f84acdf3ea5252c469a4848af48f71cf94e3c0207fa37e995dc6da0",
-    ".mcp.json": "e036a2713ff3bddf52febcea94a182a5b7bdc5c3fe6c236c0a16df308e9ca671",
+    ".codex-plugin/plugin.json": "c2b3a299773d74d0122b4047bc67c9f229da5b2802468108f75cee7489b5a28c",
+    ".mcp.json": "ad5313f25056900e81176da48e07b48b67af0030560fad486dc4b0f80676098c",
     "CLAUDE-REVIEW.md": "6e09f5bedb9f1e376e4946b46cb7ab461098f123a1fe5a87ddc088432c2058a4",
     "LICENSE": "da58d7eba0be2cab06901d9f9bd6c7c7e46bccfe1b471b0119e1d6419578ff93",
     "README.md": "5d45a07db3c8d47ff3b7244e894c9221d74a48c95a7aad8093a52a2d1bcc9029",
-    "REVIEWER.md": "289a65dd21ce43f99178b64f14b0ae19c79891dc74ae6205ca4e5746ee140983",
     "assets/icon.png": "033d47e5df865fac0d0478a283c8431846103c65ade098256b7c751e6c6b7333",
     "assets/logo.png": "623662b22393666178c1ad6f70d3a73c83363d2f49aee1b9ad9830530636e6cf",
     "claude-review/apps-before.png": "594ed9fba32a113bff709cde10e9b61b24d2dd004c249081804b373ec6be31ac",
@@ -23,7 +24,8 @@
     "claude-review/proposal.png": "6465a87cc3f7c5b83c033886d42f64ddec7bb1fb904d0d6b7b6634b01ca9f158",
     "claude-review/validation.md": "b826b8b70a383dc3d3a842efa9fe486b0e6fae9f04c165e8e68141bca0d9c73d",
     "delegated-chatgpt-confirmation.md": "ff4dde66a7ce462ccd772a69e08ae02c02a6f8fb5f82d9d92402d64521050e79",
-    "skills/springroll/SKILL.md": "d889489d8cb48a5339946a13dead47c858fbbb71129514b571c457889ab97874",
+    "skills/get-started/SKILL.md": "369f6aae85d51fa8ad240d1441750f0bff84e2729d0d8ca764d5134f7042afbd",
+    "skills/springroll/SKILL.md": "b986f2f642c289836431dcab814e580410cf52b87cfff10ee1280dcf015802f5",
     "skills/springroll/assets/sdk/springroll-chat-actions-0.1.0.tgz": "c65a7de369241169e326dbb5cc136eab0e060e8cbcef105b7212993f8f9a7557",
     "skills/springroll/assets/templates/docker-postgres.json": "985c846b69ea3f934f51e89a3e5fe940d9fed721f542b4a7a295828debcb586c",
     "skills/springroll/assets/templates/next-postgres.json": "dad9e2f88a1586075a23841d2e1ef0da111b41eb96ba7e6cbbdd1f9d37cb87e6",

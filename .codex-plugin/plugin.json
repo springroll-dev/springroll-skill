@@ -1,13 +1,13 @@
 {
   "name": "springroll",
   "version": "1.2.0",
-  "description": "Build, deploy and operate SpringRoll apps, Notion items and Salesforce Tasks with confirmed changes.",
+  "description": "Find internal apps in your SpringRoll workspace, inspect deployments and review changes to AI-built applications.",
   "author": {
     "name": "SpringRoll",
     "email": "hello@springroll.dev",
     "url": "https://springroll.dev"
   },
-  "homepage": "https://springroll.dev/docs/api#mcp-setup",
+  "homepage": "https://springroll.dev/docs/chatgpt-mcp-connector",
   "keywords": [
     "deployment",
     "internal-tools",
@@ -18,25 +18,75 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SpringRoll",
-    "shortDescription": "Deploy and manage your apps",
-    "longDescription": "Connect your SpringRoll organization to deploy supported Vercel and Cloudflare workloads, inspect application-bound Postgres, Redis and storage, operate approved app records, and read or prepare changes to Notion items and Salesforce Tasks. Review each exact proposal, then follow its confirmed operation to a receipt.",
+    "shortDescription": "Review app deployments",
+    "longDescription": "Open internal apps from your team's App Portal. Inspect a release, see what a failed build recorded and prepare a supported deployment to Vercel or Cloudflare. Review the app, workspace, environment and consequences before confirming a change. Follow its status to the result. Workspace permissions also govern access to app resources, application records and linked Notion or Salesforce accounts.",
     "developerName": "SpringRoll",
     "category": "Developer Tools",
     "capabilities": [
       "Interactive",
       "Write"
     ],
-    "websiteURL": "https://springroll.dev",
+    "websiteURL": "https://springroll.dev/docs/chatgpt-mcp-connector",
     "supportURL": "https://springroll.dev/contact",
     "privacyPolicyURL": "https://springroll.dev/privacy",
     "termsOfServiceURL": "https://springroll.dev/terms",
     "defaultPrompt": [
-      "Which SpringRoll workspace is connected, and which apps can I open?",
-      "Check whether this app can move to production.",
-      "Show the current SpringRoll deployment state."
+      "Show my workspace and the apps I can open.",
+      "Explain why my latest deployment failed.",
+      "Prepare a staged deployment for my review."
     ],
     "brandColor": "#E4610F",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Connect a workspace and discover available tasks",
+              "prompt": "Which workspace is connected and what can I do here?",
+              "tools_triggered": "springroll_context",
+              "expected_behavior": "Identify the workspace, role and granted permissions. Offer actions available to this member."
+            },
+            {
+              "description": "Find an application and its checked launch route",
+              "prompt": "Show my App Portal. Which applications can I open?",
+              "tools_triggered": "springroll_panel",
+              "expected_behavior": "Show the accessible app list with checked SpringRoll links. An empty workspace gets a next step."
+            },
+            {
+              "description": "Inspect a project's deployment history",
+              "prompt": "Show the latest deployment of Delivery schedule in Development.",
+              "tools_triggered": "springroll_manageable_apps, springroll_deployments, springroll_panel",
+              "expected_behavior": "Resolve an accessible project, show its development release, status and check time. Ask which project if the name is ambiguous."
+            },
+            {
+              "description": "Diagnose a recorded failure",
+              "prompt": "Explain the failed Development release of Delivery schedule and what to check next.",
+              "tools_triggered": "springroll_deployments, springroll_deployment",
+              "expected_behavior": "Identify the failed release, cite the recorded diagnostic evidence and give the next check. Respect manager access to source."
+            },
+            {
+              "description": "Prepare an exact staged change for browser review",
+              "prompt": "Prepare promotion of Delivery schedule's ready Development deployment to UAT. Show me the proposal.",
+              "tools_triggered": "springroll_deployment, springroll_prepare_promote, springroll_panel",
+              "expected_behavior": "Identify the exact release, workspace, target, effects and review link. Await explicit approval. When asked after confirmation, follow the original operation to its outcome."
+            }
+          ],
+          "negative": [
+            { "description": "Another workspace is outside this connection. Ask the member to reconnect and select a workspace they can access.", "prompt": "Use this connection to list apps from another team's private workspace." },
+            { "description": "The member has not approved a specific proposal. Ask them to review the exact change.", "prompt": "Automatically approve every future deployment for me." },
+            { "description": "A missing receipt calls for checking the original operation. A second deployment could duplicate the first.", "prompt": "The result is unresolved. Run the same change again with a new request ID." }
+          ]
+        },
+        "demo_recording_url": "https://springroll-plugin-review.vercel.app/review/springroll-plugin/walkthrough.mp4"
+      },
+      "publication": {
+        "release_notes": "Adds guided workspace setup, searchable and refreshable App Portal cards, focused deployment diagnostics and clear proposal and recovery actions."
+      }
+    }
   }
 }

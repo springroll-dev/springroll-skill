@@ -2,7 +2,18 @@
   "mcpServers": {
     "springroll": {
       "type": "http",
-      "url": "https://springroll.dev/api/mcp/chatgpt"
+      "url": "https://springroll.dev/api/mcp/chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://springroll.dev/oauth/authorize",
+            "tokenUrl": "https://springroll.dev/api/oauth/token",
+            "registrationUrl": "https://springroll.dev/api/oauth/register",
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
     }
   }
 }
