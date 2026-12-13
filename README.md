@@ -1,8 +1,13 @@
 # SpringRoll for ChatGPT, Claude Code and Codex
 
-Turn an AI-built prototype into an internal app your team can use, manage and improve together.
+Deploy your own app with SpringRoll. Review where it will run, choose who can open it and share the App Portal link with your team.
 
-Deploy your project in a company workspace, review changes and share it with colleagues through the App Portal. The plugin includes the SpringRoll skill, public HTTPS MCP connection and app-record templates.
+- **Have a ZIP?** [Open a guest workspace](https://springroll.dev/signin/guest?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=guest_zip) and upload your project without an email address. Keep this browser profile to return. Guest workspaces have no email recovery.
+- **Working in a chat or editor?** [Connect your assistant](https://springroll.dev/?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=assistant#deploy) and open your project. For a team app, sign in and choose the workspace that will own it.
+
+Once connected, ask your assistant to check your project before you deploy.
+
+> Check this project against the workloads my SpringRoll workspace supports. Tell me what needs fixing. If it’s ready, show me the owner, target environment and proposed changes. Wait for my confirmation before deploying. Then follow the build and give me the app link when it’s ready.
 
 ## Install in Claude Code
 
@@ -66,12 +71,15 @@ Each permission is optional. Reconnect with the permissions you intend to use. S
 npx skills add springroll-dev/springroll-skill --skill springroll
 ```
 
-When installing only the skill, configure the proposal endpoint above separately. For an existing general MCP connection, use a distinct name for the proposal connection. [Client setup and recovery](https://springroll.dev/docs/api#mcp-setup)
+The skill needs a separate MCP connection. In Codex, run `codex mcp list` first. Keep your existing connections. If you don’t already have the proposal endpoint above, add it under an unused name.
+
+```sh
+codex mcp add springroll-skill --url https://springroll.dev/api/mcp/chatgpt
+codex mcp login springroll-skill
+```
+
+Review the permissions in your browser. Start a new Codex session in your project and use the request above. [Client setup and recovery](https://springroll.dev/docs/api#mcp-setup)
 
 The packaged skill includes an SDK and editable Next.js, Node, Docker, Redis and Cloudflare D1 templates. [App-record reference](skills/springroll/references/app-records.md)
-
-Try a purchase approval in the fictional Purchase Desk example. Switch between the assigned reviewer and another teammate to see how record access changes. [Try the example](https://springroll.dev/examples/purchase-desk-team?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#request-access)
-
-For a Development pilot with your existing app, give your coding agent the pilot prompt, name an owner and check the release and access results before inviting colleagues. [Run the pilot](https://springroll.dev/blog/vibe-coding-governance?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill#purchase-desk-pilot)
 
 SpringRoll generates this repository from the application release workflow. [Claude reviewer guide](CLAUDE-REVIEW.md) · [Support](https://springroll.dev/contact) · [Privacy](https://springroll.dev/privacy) · [Terms](https://springroll.dev/terms)
