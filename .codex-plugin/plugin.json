@@ -1,6 +1,6 @@
 {
   "name": "springroll",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Turn AI-built prototypes into company apps. Deploy, share and manage your team's tools with confirmed changes.",
   "author": {
     "name": "SpringRoll",
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "SpringRoll",
     "shortDescription": "Turn AI prototypes into team apps",
-    "longDescription": "Bring an AI-built app to your company workspace. Choose who can open it in the App Portal and request approved company data. Deploy supported Vercel and Cloudflare workloads, inspect application-bound Postgres, Redis and storage, operate approved app records, and read or prepare changes to Notion items and Salesforce Tasks. Review each exact proposal, then follow its confirmed operation to a receipt.",
+    "longDescription": "Bring an AI-built app to your company workspace. Choose who can open it in the App Portal and request approved company data. Deploy supported Vercel and Cloudflare workloads, inspect application-bound Postgres, Redis and storage, request governed data or native endpoints, work with Google Sheets, and prepare changes to approved app records and shared connectors. Review each exact proposal, then follow its confirmed operation to a receipt.",
     "developerName": "SpringRoll",
     "category": "Developer Tools",
     "capabilities": [
@@ -85,7 +85,7 @@
         "demo_recording_url": "https://springroll-plugin-review.vercel.app/review/springroll-plugin/walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "Adds guided workspace setup, searchable and refreshable App Portal cards, focused deployment diagnostics and clear proposal and recovery actions."
+        "release_notes": "Adds independently reviewed app access requests, current grant inspection and separately consented shared connector reads and single-record changes."
       }
     }
   }

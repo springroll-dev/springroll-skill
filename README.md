@@ -40,6 +40,26 @@ https://springroll.dev/api/mcp/chatgpt
 
 Claude and Codex use this same endpoint for proposals. The separate `/api/mcp` endpoint serves general coding-agent tools. Clients that show text receive deployment status, next steps and authorized links. To make a change, review the exact proposal and follow the operation to its receipt. Check the resulting deployment before opening the app. Governance approvals go to the designated human reviewer.
 
+## Request data or use a shared action
+
+> Show the fields available to my order tracker in UAT and prepare a request for any missing order totals.
+
+The member confirms submission of the request. A different authorized reviewer decides access. Check the current grant before using it. A wider field request pauses existing access during review.
+
+> Show the approved actions for our shared spreadsheet. Read order 42, then prepare a change to its delivery status for my review.
+
+Choose a published action and review the target record and changes. Before an update, read the single record by ID and use that version to prepare the change. Keep the returned operation ID if a provider response is interrupted.
+
+Each permission is optional. Reconnect with the permissions you intend to use. Saved connections keep their existing scope.
+
+| Permission | Capability |
+| --- | --- |
+| `springroll:read` | Discover available data products, managed app connections and current app permissions. |
+| `springroll:connect` | Prepare and submit independently reviewed app requests, including requests in a deployment manifest. |
+| `springroll:connector:read` | Discover shared actions and read approved fields. |
+| `springroll:connector:write` | Propose creating a record. Updating a record also requires `springroll:connector:read`. Both changes require confirmation. |
+| `springroll:confirm` | Submit an explicitly approved proposal from its original connection. Browser confirmation is also available. |
+
 ## Codex and standalone skills
 
 ```sh
