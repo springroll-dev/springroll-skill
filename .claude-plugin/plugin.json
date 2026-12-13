@@ -1,6 +1,6 @@
 {
   "name": "springroll",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Turn an AI prototype into a company app from Claude Code. Deploy it, share it through the App Portal and review changes with your team.",
   "homepage": "https://springroll.dev/docs/claude-code-mcp-servers",
   "privacyPolicyUrl": "https://springroll.dev/privacy",
@@ -16,7 +16,7 @@
     "governance",
     "mcp"
   ],
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.claude-plugin/stdio.json",
   "skills": [
     "./skills/springroll"
   ]

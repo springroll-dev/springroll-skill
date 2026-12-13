@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+import { createInterface } from "node:readline";
+import { createHash, randomUUID } from "node:crypto";
+import { unlink } from "node:fs/promises";
+import path from "node:path";
+import { bootstrap, loadOrCreateIdentity, profileDirectory, readIdentity, serverOrigin } from "./identity.mjs";
+import { localArchive, projectName } from "./project.mjs";
+import { openBrowser, workspaceSession } from "./workspace.mjs";
+
+const switchTool = {
+  name: "springroll_switch_workspace", title: "Switch SpringRoll workspace",
+  description: "Only at the user's request, connect their team workspace in a browser, return to the original installation (guest), or resume the saved OAuth workspace (saved). Check the new workspace before continuing. No apps are moved.",
+  inputSchema: { type: "object", properties: { action: { type: "string", enum: ["connect", "guest", "saved"], description: "Choose connect, guest or saved." } }, required: ["action"], additionalProperties: false },
+  annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+};
+const openTool = {
+  name: "springroll_open_app", title: "Open a guest app",
+  description: "Open one ready app from this installation's guest workspace in the local browser when requested. This does not sign in, grant access or create a share link. For a team workspace use the authorized app link.",
+  inputSchema: { type: "object", properties: {
+    application: { type: "string", description: "Application slug or ID." },
+    environmentType: { type: "string", enum: ["development", "uat", "production"], description: "Environment to open. Defaults to production." },
+  }, required: ["application"], additionalProperties: false },
+  annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+};
+
+function advertise(result) {
+  if (!result?.tools) return;
+  result.tools = result.tools.filter(tool => tool.name !== "springroll_authorize_upload");
+  const deploy = result.tools.find(tool => tool.name === "springroll_prepare_deploy");
+  if (deploy) {
+    delete deploy.inputSchema.properties.archive;
+    delete deploy.inputSchema.properties.uploadAuthorization;
+    deploy.inputSchema.properties.localProject = { type: "string", description: "Project folder inside this workspace, usually '.', a relative HTML file to serve as index.html or an explicitly selected project ZIP. Check ZIP contents before sending it intact. Uploads directly after user authorization. Omit repositoryUrl, files, archive and sourceFile." };
+    deploy.description += " For a local project use localProject instead of copying its files.";
+  }
+  if (!result.nextCursor) result.tools.push(switchTool, openTool);
+}
+
+async function authorizeArchive(server, token, archive) {
+  const response = await fetch(new URL("/api/mcp", server), {
+    method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000),
+    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", authorization: `Bearer ${token}` },
+    body: JSON.stringify({ jsonrpc: "2.0", id: randomUUID(), method: "tools/call", params: {
+      name: "springroll_authorize_upload",
+      arguments: { sha256: createHash("sha256").update(archive).digest("hex"), bytes: archive.length },
+    } }),
+  });
+  const authorization = response.ok ? (await response.json()).result?.structuredContent?.data?.ticket : null;
+  if (!authorization || typeof authorization !== "string") {
+    throw new Error("SpringRoll did not authorize this upload. No source was sent. Check the current workspace and deployment permission.");
+  }
+  return authorization;
+}
+
+function answer(message, text, isError = false) {
+  process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: message.id, result: {
+    ...(isError ? { isError } : {}), content: [{ type: "text", text }],
+  } }) + "\n");
+}
+
+const args = process.argv.slice(2);
+// Public discovery remains available after a saved OAuth grant expires, so
+// clients can still find the local reconnect tool without changing workspace.
+const discovery = new Set(["initialize", "notifications/initialized", "ping", "tools/list", "prompts/list", "resources/list", "resources/templates/list"]);
+function option(name, fallback) {
+  const index = args.indexOf(name);
+  if (index === -1) return fallback;
+  const value = args[index + 1];
+  if (!value || value.startsWith("--")) throw new Error(`Missing ${name} value.`);
+  return value;
+}
+
+async function main() {
+  const command = args[0] ?? "mcp";
+  if (!["mcp", "profile", "reset", "revoke"].includes(command)) throw new Error("Use mcp, profile, revoke, or reset --confirm.");
+  const server = serverOrigin(option("--server", "https://springroll.dev"));
+  const client = option("--client");
+  const profile = option("--profile", "default");
+  const directory = profileDirectory({ server, client, profile });
+  if (command === "reset" && !args.includes("--confirm")) throw new Error("Reset revokes this profile's access to its apps. Run reset --confirm only to explicitly start over.");
+  if (command === "reset" || command === "revoke") {
+    const identity = await readIdentity(directory);
+    const response = await fetch(new URL("/api/guest/installations", server), {
+      method: "DELETE", redirect: "error", signal: AbortSignal.timeout(30_000),
+      headers: { authorization: `Bearer ${identity.token}` },
+    });
+    if (!response.ok) throw new Error("Revocation failed. Local identity retained.");
+    if (command === "reset") {
+      await unlink(path.join(directory, "identity.json"));
+      await unlink(path.join(directory, "initialized")).catch(error => { if (error.code !== "ENOENT") throw error; });
+    }
+    process.stdout.write(command === "reset" ? "Access revoked. The next connection creates a new workspace.\n" : "Access revoked. This profile will not silently create a replacement.\n");
+    return;
+  }
+  const identity = await loadOrCreateIdentity(directory);
+  if (command === "profile") {
+    const owner = await bootstrap(server, client, identity);
+    process.stdout.write(JSON.stringify({ server, client, profile, userId: owner.userId, tenantId: owner.tenantId, tenantSlug: owner.tenantSlug, membershipId: owner.membershipId }, null, 2) + "\n");
+    return;
+  }
+  const session = workspaceSession({ server, client, directory, identity });
+  let installation;
+
+  // SpringRoll's remote transport is stateless JSON Streamable HTTP. Forward the
+  // protocol without presenting the credential to the model or stdout.
+  const input = createInterface({ input: process.stdin, crlfDelay: Infinity });
+  const pending = new Set();
+  async function forward(line) {
+    let message;
+    let bearer, archiveText, uploadAuthorization;
+    try {
+      message = JSON.parse(line);
+      const tool = message.method === "tools/call" ? message.params?.name : null;
+      const input = message.params?.arguments ?? {};
+      if (tool === "springroll_authorize_upload" || (tool === "springroll_prepare_deploy" &&
+          (input.archive !== undefined || input.uploadAuthorization !== undefined))) throw new Error("Use localProject to upload a local project directly.");
+      if (tool === switchTool.name) {
+        await session.switchTo(input.action);
+        return answer(message, "Connection selected. Call springroll_context now and check the workspace, role and permissions before continuing.");
+      }
+      const connection = discovery.has(message.method) ? {} : await session.current(tool === "springroll_context");
+      bearer = connection.token;
+      if (connection.installation) {
+        installation ??= bootstrap(server, client, identity).catch(error => { installation = null; throw error; });
+        await installation;
+      }
+      if (tool === openTool.name) {
+        if (!connection.installation || (await installation).identityKind === "REGISTERED") throw new Error("Use the authorized launch link from the connected account.");
+        const response = await fetch(new URL("/api/guest/launch", server), {
+          method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000),
+          headers: { "content-type": "application/json", authorization: `Bearer ${bearer}` },
+          body: JSON.stringify(input),
+        });
+        if (!response.ok) throw new Error("The app cannot be opened. Check guest ownership, the selected environment and the current deployment.");
+        const { ticket } = await response.json();
+        if (!/^[a-zA-Z0-9_.-]{64,4096}$/.test(ticket)) throw new Error("Invalid launch response.");
+        const url = new URL("/api/guest/launch", server);
+        url.hash = ticket;
+        await openBrowser(url);
+        return answer(message, "Sent the private app launch to your browser. This handoff is single-use and expires in two minutes.");
+      }
+      if (tool === "springroll_prepare_deploy" && input.localProject !== undefined) {
+        if (["archive", "files", "repositoryUrl", "sourceFile", "releaseId", "filesEncoding"].some(key => input[key] !== undefined)) throw new Error("Choose just one source for this proposal.");
+        const archive = await localArchive(input.localProject);
+        if (!input.name && !input.slug && !input.application && !input.manifest) input.name = projectName(input.localProject);
+        delete input.localProject;
+        uploadAuthorization = await authorizeArchive(server, bearer, archive);
+        archiveText = archive.toString("base64");
+        input.uploadAuthorization = uploadAuthorization;
+        input.archive = archiveText;
+        if (Buffer.byteLength(JSON.stringify(input)) > 4_000_000) throw new Error("Project exceeds the upload limit. Use an immutable repository revision.");
+      }
+      const response = await fetch(new URL("/api/mcp", server), {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(180_000),
+        headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(bearer && { authorization: `Bearer ${bearer}` }) },
+        body: JSON.stringify(message),
+      });
+      if (response.status === 401 && !connection.installation) throw new Error("Reconnect with springroll_switch_workspace using action connect. Check the original operation before retrying.");
+      if (!response.ok) throw new Error(`SpringRoll request failed (HTTP ${response.status}). Reconnect using the existing profile; no new workspace was created.`);
+      if (response.status !== 202 && response.status !== 204) {
+        const result = await response.text();
+        if (result && message.id !== undefined) {
+          const reply = JSON.parse(result);
+          if (message.method === "tools/list") advertise(reply.result);
+          if (message.method === "initialize" && reply.result) {
+            reply.result.instructions = (reply.result.instructions ?? "") +
+              " This local bridge starts in a persistent personal guest workspace. For team work use springroll_switch_workspace to connect once and verify springroll_context. Use localProject for authorized local uploads and springroll_open_app for private guest launches. Never copy an archive, credential or sign-in link into chat.";
+          }
+          let text = JSON.stringify(reply);
+          if (bearer) text = text.replaceAll(bearer, "[redacted]");
+          if (archiveText) text = text.replaceAll(archiveText, "[redacted]").replaceAll(uploadAuthorization, "[redacted]");
+          process.stdout.write(text + "\n");
+        }
+      }
+    } catch (error) {
+      let reason = error instanceof SyntaxError ? "Invalid SpringRoll response." : error.message.replaceAll(bearer ?? identity.token, "[redacted]");
+      if (archiveText) reason = reason.replaceAll(archiveText, "[redacted]").replaceAll(uploadAuthorization, "[redacted]");
+      if (message?.id !== undefined && message.method === "tools/call") answer(message, reason, true);
+      else if (message?.id !== undefined) process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: message.id, error: { code: -32000, message: reason } }) + "\n");
+      else process.stderr.write("SpringRoll could not forward a protocol message.\n");
+    }
+  }
+  for await (const line of input) {
+    if (!line.trim()) continue;
+    const request = forward(line);
+    pending.add(request);
+    void request.finally(() => pending.delete(request));
+  }
+  await Promise.all(pending);
+}
+main().catch(error => { process.stderr.write(error.message + "\n"); process.exitCode = 1; });

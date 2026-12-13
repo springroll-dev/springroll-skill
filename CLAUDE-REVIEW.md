@@ -13,7 +13,7 @@ SpringRoll provides the HTTPS server and the App Portal. Each connection uses br
 | Listing field | Value |
 | --- | --- |
 | Submission route | Remote MCP connector in the [Claude developer portal](https://claude.ai/directory/manage) |
-| Server | `https://springroll.dev/api/mcp/chatgpt` (Streamable HTTP) |
+| Server | `https://springroll.dev/api/mcp` (Streamable HTTP) |
 | Authentication | OAuth authorization code with PKCE. Public discovery, sign-in when a tool needs workspace access. Claude's published identity or dynamic registration. |
 | Prerequisites | For team apps, an existing SpringRoll membership and permission to open or manage the app. A personal workspace can be created during consent. Organization owners may need to enable the connector in Claude. |
 | Use cases and access | Read a workspace and its apps, diagnose a release, prepare a change, follow its receipt. Both read and write tools are available. Writes require the corresponding scope and workspace permission. |
@@ -29,18 +29,18 @@ SpringRoll provides the HTTPS server and the App Portal. Each connection uses br
 
 1. Connect a disposable personal workspace or sign in to the designated review workspace. Ask “Which workspace am I in, what is my role and which apps can I open?” Check the workspace slug. An empty result can be correct.
 2. In a workspace with a staged test app, ask “Show the last Development deployment. What happened and what should I do next?” Check the app, environment, status, observation time and authorized link. For a failure, inspect the diagnosis before taking action.
-3. For a fresh guest workspace, use **App Portal → New app** to register a private project named Claude Review Staging. Leave the optional repository empty. Ask Claude to find that project and prepare a suspension. Review the target, effects, expiry and SpringRoll confirmation link. Only after the reviewer confirms that exact proposal, follow its operation. A queued operation is still pending. If the outcome is unresolved, read the same operation again. For deployment requests, open the result only once the deployment is ready.
+3. For a fresh guest workspace, ask Claude to prepare a deployment of a small HTML file named Claude Review Staging. Review the target, effects and expiry in the conversation. Only after the reviewer confirms that exact proposal, follow its operation. A queued operation is still pending. If the outcome is unresolved, read the same operation again. Open the result only once the deployment is ready.
 4. Reconnect with read access and try preparing a change. Verify that the permission message explains how to reconnect. Switch workspaces and ask the first question again. Use text and returned links if a client lacks panel controls.
 
 Send any requested reviewer invitations through the review team's private channel. Keep passwords, OAuth codes and tokens out of the listing.
 
 ## Client capabilities and validation
 
-The [release validation record](claude-review/validation.md) documents the native client version, upgrade baseline, OAuth observations and Inspector results.
+The [release validation record](claude-review/validation.md) covers an earlier HTTP plugin. The new local plugin uses Node 24 over stdio and starts in a private guest workspace. Ask Claude Code to connect a team workspace to open the OAuth flow. Repeat the native installation and browser tests before release.
 
-| Surface | Installation and authentication | Tools, interaction and fallback | Observed in this release |
+| Surface | Installation and authentication | Tools, interaction and fallback | Earlier release observations |
 | --- | --- | --- | --- |
-| Claude Code terminal | Install `springroll@springroll-dev` from the public catalog. Sign in to Claude Code, then use `/mcp` to connect `plugin:springroll:springroll` to one SpringRoll workspace. | The `/springroll:springroll` skill and HTTPS server return structured results, text summaries and links for the App Portal and proposal review. | Fresh install, upgrade and OAuth passed. A real session identified a signed-out plugin, recovered after sign-in, listed apps and prepared a staging resume. After confirmation in SpringRoll, Claude Code verified the receipt and the project's return to DEV. |
+| Claude Code terminal | Install `springroll@springroll-dev` from the public catalog. Start a session in the project folder. | The `/springroll:springroll` skill and local bridge return structured results and text summaries. | Fresh install, upgrade and OAuth passed for the HTTP package. A real session identified a signed-out plugin, recovered after sign-in, listed apps and prepared a staging resume. After confirmation in SpringRoll, Claude Code verified the receipt and the project's return to DEV. |
 | Claude web | Add the URL above as a custom connector and sign in to the selected workspace. | Read apps and deployments, review proposals and follow operations. The App Portal card shows the workspace and a link. Text and links also work without a card. | Claude synced 42 tools, rendered the App Portal and verified the completed suspension of a private test project. Revoking the grant prompted reconnection. A read-only grant restored workspace reads. |
 | Claude Desktop | Use the custom connector setup for your Claude account. | The host determines available panel controls. Use text and authorized links when needed. | Desktop was outside this validation run. |
 | Claude mobile | A connection can depend on the account, plan and client. | Use the workspace's authorized App Portal links when available. | Mobile was outside the tested clients. No mobile-specific interactive capability is claimed. |

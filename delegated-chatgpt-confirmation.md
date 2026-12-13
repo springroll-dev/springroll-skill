@@ -15,15 +15,15 @@ Use that member's authenticated review page, choose delegated confirmation, chec
 
 This path still requires a USER WEB session with no agent token. The existing Next.js Server Action remains a POST with its Origin/Host CSRF check; no allowed-origin exception is added. It verifies the operation's payload hash and existing action scope. No new OAuth scope is needed for this existing form.
 
-### Opt-in OAuth agent confirmation
+### Confirmation from the connected assistant
 
-The new `springroll_confirm_operation` MCP tool removes the separate browser-session requirement for a connection explicitly granted `springroll:confirm`. OAuth consent explains that this permits the AI connection to submit an approved proposal without another browser confirmation. Existing connections are not upgraded. Default consent remains read-only; refresh cannot add this scope. The owner must complete OAuth consent to grant it. An agent must never widen its own grants.
+Use `springroll_confirm_operation` to submit an approved proposal in the conversation. When the client omits scopes, the browser offers role-appropriate permissions, including `springroll:confirm`. Members may narrow the grant or choose browser review. Refresh cannot add permissions. The local guest plugin uses its own installation credential, bound to one workspace and subject to the same explicit per-proposal approval requirement.
 
 When chat redaction hides any part of the preview, the response sets `requiresBrowserConfirmation` and omits the fingerprint. Direct the member to `confirmationUrl` to review and confirm the complete proposal in their signed-in SpringRoll session. The server rejects delegated MCP confirmation of that proposal even if a caller supplies the correct fingerprint.
 
 After exact approval of a fully visible proposal, call the tool with `operationId`, the returned `confirmationFingerprint`, `ownerApprovalConfirmed: true`, and the factual `ownerApprovalNote`. The fingerprint binds the operation, tenant, member, original OAuth grant, action kind, payload hash, complete stored preview, target version and expiry. It is public review metadata, not an authorization credential.
 
-The bearer token must resolve to an active ChatGPT OAuth connection for the same member, tenant and grant that prepared the proposal. Manual agent tokens, legacy-resource grants, browser contexts, different connections and unauthenticated callers cannot use this path. The original action scope (`springroll:deploy` or `springroll:write`) is also required. The server forces delegated mode; callers cannot claim a personal submission. `springroll:confirm` authorizes submission of proposals, not governance approval decisions or arbitrary commands.
+The bearer token must resolve to the original active OAuth grant or installation for the same member and workspace that prepared the proposal. Manual agent tokens, legacy grants, browser contexts, different connections and unauthenticated callers cannot use this path. The original action scopes are also required. The server records delegated submission. Governance decisions remain with human reviewers.
 
 ## Enforcement and limits
 

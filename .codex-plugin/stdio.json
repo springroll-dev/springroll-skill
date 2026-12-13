@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "springroll": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/packages/guest-agent/bin.mjs",
+        "mcp",
+        "--client",
+        "codex"
+      ]
+    }
+  }
+}

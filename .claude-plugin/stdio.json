@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "springroll": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/packages/guest-agent/bin.mjs", "mcp", "--client", "claude-code"]
+    }
+  }
+}

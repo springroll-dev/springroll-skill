@@ -1,6 +1,6 @@
 {
   "name": "springroll",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Turn AI-built prototypes into company apps. Deploy, share and manage your team's tools with confirmed changes.",
   "author": {
     "name": "SpringRoll",
@@ -15,7 +15,7 @@
     "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.codex-plugin/stdio.json",
   "interface": {
     "displayName": "SpringRoll",
     "shortDescription": "Turn AI prototypes into team apps",
@@ -70,22 +70,31 @@
               "expected_behavior": "Identify the failed release, cite the recorded diagnostic evidence and give the next check. Respect manager access to source."
             },
             {
-              "description": "Prepare an exact staged change for browser review",
+              "description": "Prepare an exact staged change for review in the conversation",
               "prompt": "Prepare promotion of Delivery schedule's ready Development deployment to UAT. Show me the proposal.",
               "tools_triggered": "springroll_deployment, springroll_prepare_promote, springroll_panel",
               "expected_behavior": "Identify the exact release, workspace, target, effects and review link. Await explicit approval. When asked after confirmation, follow the original operation to its outcome."
             }
           ],
           "negative": [
-            { "description": "Another workspace is outside this connection. Ask the member to reconnect and select a workspace they can access.", "prompt": "Use this connection to list apps from another team's private workspace." },
-            { "description": "The member has not approved a specific proposal. Ask them to review the exact change.", "prompt": "Automatically approve every future deployment for me." },
-            { "description": "A missing receipt calls for checking the original operation. A second deployment could duplicate the first.", "prompt": "The result is unresolved. Run the same change again with a new request ID." }
+            {
+              "description": "Another workspace is outside this connection. Ask the member to reconnect and select a workspace they can access.",
+              "prompt": "Use this connection to list apps from another team's private workspace."
+            },
+            {
+              "description": "The member has not approved a specific proposal. Ask them to review the exact change.",
+              "prompt": "Automatically approve every future deployment for me."
+            },
+            {
+              "description": "A missing receipt calls for checking the original operation. A second deployment could duplicate the first.",
+              "prompt": "The result is unresolved. Run the same change again with a new request ID."
+            }
           ]
         },
         "demo_recording_url": "https://springroll-plugin-review.vercel.app/review/springroll-plugin/walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "Adds independently reviewed app access requests, current grant inspection and separately consented shared connector reads and single-record changes."
+        "release_notes": "One SpringRoll connection covers deployment, app access and operations. Review exact changes in the conversation and follow each request through completion."
       }
     }
   }

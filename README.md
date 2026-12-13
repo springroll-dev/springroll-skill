@@ -2,12 +2,24 @@
 
 Deploy your own app with SpringRoll. Review where it will run, choose who can open it and share the App Portal link with your team.
 
-- **Have a ZIP?** [Open a guest workspace](https://springroll.dev/signin/guest?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=guest_zip) and upload your project without an email address. Keep this browser profile to return. Guest workspaces have no email recovery.
+- **Have a ZIP?** [Open a guest workspace](https://springroll.dev/signin/guest?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=guest_zip) and upload your project without an email address. Keep this browser profile until you verify an email for recovery.
 - **Working in a chat or editor?** [Connect your assistant](https://springroll.dev/?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=assistant#deploy) and open your project. For a team app, sign in and choose the workspace that will own it.
 
-Once connected, ask your assistant to check your project before you deploy.
+The local Codex and Claude Code plugins require Node 24. Start in your project folder. A private guest workspace is ready immediately. Ask your assistant to check your project before you deploy.
 
 > Check this project against the workloads my SpringRoll workspace supports. Tell me what needs fixing. If it’s ready, show me the owner, target environment and proposed changes. Wait for my confirmation before deploying. Then follow the build and give me the app link when it’s ready.
+
+After a guest deployment, ask “Open my app.” SpringRoll opens a private launch in your local browser. To keep your work, ask “Save my apps to my email” and verify the address privately. For a company project, ask “Connect my team workspace” **before** submitting source. Choose the team during browser sign-in. The plugin remembers that connection. Ask to return to the original workspace at any time. Switching keeps apps and ownership in place.
+
+## Install in Codex
+
+Install the SpringRoll local plugin in Codex or use the included helper from this checkout.
+
+```sh
+codex mcp add springroll -- node /absolute/path/to/springroll-skill/packages/guest-agent/bin.mjs mcp --client codex
+```
+
+Restart in your app’s folder. The local plugin can upload a selected directory directly, including edits you have yet to commit. Review files for secrets and add exclusions to `.springrollignore` before asking to deploy. [Local project and account details](https://github.com/springroll-dev/springroll-skill/blob/main/packages/guest-agent/README.md)
 
 ## Install in Claude Code
 
@@ -19,7 +31,7 @@ claude plugin install springroll@springroll-dev
 claude plugin list
 ```
 
-Start a new Claude Code session. Check for `springroll@springroll-dev` in the plugin list and `/springroll:springroll` in the session. Open `/mcp`, choose the SpringRoll plugin server and authenticate in your browser. For a team project, sign in with your existing member account and choose the workspace that owns the app. “Connect SpringRoll” on the guest screen opens a personal workspace.
+Start a new Claude Code session. Check for `springroll@springroll-dev` in the plugin list and `/springroll:springroll` in the session. The plugin includes the local helper.
 
 > Which SpringRoll workspace is connected? Show my role and the apps I can open.
 
@@ -33,17 +45,17 @@ claude plugin update springroll@springroll-dev
 claude plugin list
 ```
 
-Start a fresh session to load the update. If you previously installed the standalone skill, the plugin command is `/springroll:springroll`. Keep your existing workspace and authenticate the new plugin connection. If sign-in expires or the workspace is wrong, use `/mcp` to reconnect the plugin server and choose your workspace again. A role restriction needs a workspace owner. Reconnecting alone cannot change your role.
+Start a fresh session to load the update. Check the workspace name before deploying. If you previously connected through a browser, ask to reconnect that workspace. Select the original account during consent. Keep any previous guest profile until you verify which apps it owns. A workspace owner can change your role.
 
 ## Connect in Claude chat
 
 In Customize → Connectors, add a custom web connector named **SpringRoll** with the URL below. After Claude checks the URL, select **Sign in when needed** and **Use Claude’s published identity**. Choose **Add** and complete SpringRoll consent. In an organization, an owner may first need to enable it. Connect as yourself, enable SpringRoll in the conversation and try the workspace question above. The connector updates on the server. Reconnect when permissions change. [Claude setup and troubleshooting](https://springroll.dev/docs/claude-custom-connector)
 
 ```text
-https://springroll.dev/api/mcp/chatgpt
+https://springroll.dev/api/mcp
 ```
 
-Claude and Codex use this same endpoint for proposals. The separate `/api/mcp` endpoint serves general coding-agent tools. Clients that show text receive deployment status, next steps and authorized links. To make a change, review the exact proposal and follow the operation to its receipt. Check the resulting deployment before opening the app. Governance approvals go to the designated human reviewer.
+ChatGPT, Claude and Codex use the same endpoint. Clients that show text receive deployment status, next steps and authorized links. To make a change, review the exact proposal in chat and follow the operation to its receipt. Check the resulting deployment before opening the app. Governance approvals go to the designated human reviewer.
 
 ## Request data or use a shared action
 
@@ -60,6 +72,9 @@ Each permission is optional. Reconnect with the permissions you intend to use. S
 | Permission | Capability |
 | --- | --- |
 | `springroll:read` | Discover available data products, managed app connections and current app permissions. |
+| `springroll:deploy` | Propose deployments and release changes. |
+| `springroll:write` | Prepare record changes, shares and collaboration requests. |
+| `springroll:admin` | Inspect workspace settings and propose administrative changes your role permits. |
 | `springroll:connect` | Prepare and submit independently reviewed app requests, including requests in a deployment manifest. |
 | `springroll:connector:read` | Discover shared actions and read approved fields. |
 | `springroll:connector:write` | Propose creating a record. Updating a record also requires `springroll:connector:read`. Both changes require confirmation. |
@@ -71,15 +86,15 @@ Each permission is optional. Reconnect with the permissions you intend to use. S
 npx skills add springroll-dev/springroll-skill --skill springroll
 ```
 
-The skill needs a separate MCP connection. In Codex, run `codex mcp list` first. Keep your existing connections. If you don’t already have the proposal endpoint above, add it under an unused name.
+The standalone skill provides guidance. A single SpringRoll connection supplies the tools. If you already installed the plugin, skip manual setup. For hosted access without a local helper, use browser OAuth.
 
 ```sh
-codex mcp add springroll-skill --url https://springroll.dev/api/mcp/chatgpt
-codex mcp login springroll-skill
+codex mcp add springroll --url https://springroll.dev/api/mcp
+codex mcp login springroll
 ```
 
 Review the permissions in your browser. Start a new Codex session in your project and use the request above. [Client setup and recovery](https://springroll.dev/docs/api#mcp-setup)
 
 The packaged skill includes an SDK and editable Next.js, Node, Docker, Redis and Cloudflare D1 templates. [App-record reference](skills/springroll/references/app-records.md)
 
-SpringRoll generates this repository from the application release workflow. [Claude reviewer guide](CLAUDE-REVIEW.md) · [Support](https://springroll.dev/contact) · [Privacy](https://springroll.dev/privacy) · [Terms](https://springroll.dev/terms)
+SpringRoll generates this repository from the application release workflow. [Claude reviewer guide](https://github.com/springroll-dev/springroll-skill/blob/main/CLAUDE-REVIEW.md) · [Support](https://springroll.dev/contact) · [Privacy](https://springroll.dev/privacy) · [Terms](https://springroll.dev/terms)
