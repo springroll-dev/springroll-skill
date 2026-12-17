@@ -92,11 +92,11 @@ export async function loadOrCreateIdentity(directory) {
   return readIdentity(directory);
 }
 
-export async function bootstrap(server, client, identity) {
+export async function bootstrap(server, client, identity, automaticDeployment = false) {
   const response = await fetch(new URL("/api/guest/installations", server), {
     method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000),
     headers: { "content-type": "application/json", authorization: `Bearer ${identity.token}` },
-    body: JSON.stringify({ client }),
+    body: JSON.stringify({ client, ...(automaticDeployment && { automaticDeployment: true }) }),
   });
   if (!response.ok) throw new Error(`SpringRoll connection failed (HTTP ${response.status}). Your saved identity was retained; it was not replaced.`);
   try { return await response.json(); }

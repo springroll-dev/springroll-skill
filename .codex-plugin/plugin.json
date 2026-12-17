@@ -1,13 +1,13 @@
 {
   "name": "springroll",
-  "version": "1.4.0",
-  "description": "Turn AI-built prototypes into company apps. Deploy, share and manage your team's tools with confirmed changes.",
+  "version": "2.0.0",
+  "description": "Deploy your project from your coding agent. Get the live link in the same conversation.",
   "author": {
     "name": "SpringRoll",
     "email": "hello@springroll.dev",
     "url": "https://springroll.dev"
   },
-  "homepage": "https://springroll.dev/docs/chatgpt-mcp-connector",
+  "homepage": "https://springroll.dev/docs/codex-mcp-servers",
   "keywords": [
     "deployment",
     "internal-tools",
@@ -18,22 +18,22 @@
   "mcpServers": "./.codex-plugin/stdio.json",
   "interface": {
     "displayName": "SpringRoll",
-    "shortDescription": "Turn AI prototypes into team apps",
-    "longDescription": "Bring an AI-built app to your company workspace. Choose who can open it in the App Portal and request approved company data. Deploy supported Vercel and Cloudflare workloads, inspect application-bound Postgres, Redis and storage, request governed data or native endpoints, work with Google Sheets, and prepare changes to approved app records and shared connectors. Review each exact proposal, then follow its confirmed operation to a receipt.",
+    "shortDescription": "Deploy apps from your agent",
+    "longDescription": "Ask your coding agent to deploy the project you have open. Enable deployment on request to start eligible builds immediately. SpringRoll runs the build and your agent returns the link here when the deployment is ready. In a team workspace, share access through the App Portal or invite an editor to a private draft. Request company data separately through SpringRoll Connect. Inspect supported Vercel and Cloudflare workloads, manage app resources and review changes to approved records and shared connectors.",
     "developerName": "SpringRoll",
     "category": "Developer Tools",
     "capabilities": [
       "Interactive",
       "Write"
     ],
-    "websiteURL": "https://springroll.dev/docs/chatgpt-mcp-connector",
+    "websiteURL": "https://springroll.dev/docs/codex-mcp-servers",
     "supportURL": "https://springroll.dev/contact",
     "privacyPolicyURL": "https://springroll.dev/privacy",
     "termsOfServiceURL": "https://springroll.dev/terms",
     "defaultPrompt": [
-      "Show my workspace and the apps I can open.",
-      "Explain why my latest deployment failed.",
-      "Help me take this prototype to production for my team. Show the plan before deploying."
+      "Deploy this project with SpringRoll.",
+      "Who can open my app in the App Portal?",
+      "Explain why my latest deployment failed."
     ],
     "brandColor": "#E4610F",
     "composerIcon": "./assets/icon.png",
@@ -94,7 +94,7 @@
         "demo_recording_url": "https://springroll-plugin-review.vercel.app/review/springroll-plugin/walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "One SpringRoll connection covers deployment, app access and operations. Review exact changes in the conversation and follow each request through completion."
+        "release_notes": "One SpringRoll connection covers deployment, app access and operations. Start eligible builds on request and follow each deployment through completion."
       }
     }
   }

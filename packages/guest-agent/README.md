@@ -1,16 +1,24 @@
 # SpringRoll guest agent
 
-A dependency-free Node 24 stdio MCP bridge for Codex and Claude Code. It creates a
-private installation credential automatically, then reuses it across chats,
+Deploy your project from Codex or Claude Code and get the live link in the same
+conversation when the deployment reaches READY. This dependency-free Node 24
+stdio MCP bridge creates a private installation credential automatically,
+then reuses it across chats,
 process restarts and working directories. Guest onboarding is always available
 on SpringRoll servers running the matching release and migrations.
 
 ## Use it in your project
 
 The packaged Codex and Claude Code plugins include this helper. Start the
-client in the project folder. Ask “Prepare this project for deployment.
-Show me what will change and wait for my approval.” When the app is ready,
-ask “Open my app.” The local plugin opens a one-use private launch in your
+client in the project folder. For a team app, connect the team workspace first.
+Ask “Deploy this project with SpringRoll.”
+Add `--allow-automatic-deploy` to the helper command when creating a new guest
+profile to start eligible builds on request, including direct Production releases.
+Omit it for review first. Existing profiles keep their original permissions.
+Team members can select **Deploy when I ask** during browser authorization.
+Ask for a plan first whenever you want to review before deploying.
+When a guest app is ready, ask “Open my app.” The local plugin opens a
+one-use private launch in your
 browser. It expires after two minutes and never grants anyone else access.
 An app can require its own sign-in.
 
@@ -19,14 +27,24 @@ helper opens the SpringRoll consent screen once. Sign in, choose the team and
 return to your assistant. Ask to use the original guest workspace or the saved
 team connection whenever needed. The two workspaces keep separate apps.
 The helper stores the team grant privately and refreshes it across restarts.
-Reconnecting takes a new grant. Review any interrupted change again.
+Reconnecting takes a new grant. Check any interrupted change with
+`springroll_resume` and `springroll_status` before sending another request.
 
-The bridge accepts `localProject` on `springroll_prepare_deploy` for the current
+The bridge accepts `localProject` on `springroll_deploy_project` and `springroll_prepare_deploy` for the current
 directory (`.`), a relative subfolder, a ZIP or a single HTML file. An HTML file
 uploads as `index.html` without neighboring files. An explicitly selected ZIP
 uploads intact for SpringRoll's archive checks. Check its contents for private
 files before uploading because local directory filters cannot filter the contents. If no app name is given,
-the helper suggests a display name from the file or folder name. For folders,
+the helper reuses the application ID from the previous deployment of that
+project on this connection. For a new project it derives a display name from
+the file or folder. To update after moving the project or reconnecting, supply
+the exact `application` ID. To start a separate project, choose a new name.
+
+The private profile stores a hash of the project location, connection and
+request identifiers, plus operation and application IDs. It writes nothing to
+your project. The helper checks interrupted requests before another upload.
+Use the original key and unchanged files when retrying the same request.
+For folders,
 it includes current files on disk,
 including uncommitted edits. Review the project for secrets first. Local
 filters skip environment files, credentials, generated output and dependencies.
@@ -63,7 +81,7 @@ to that account. Your apps, links and saved connection stay in place.
 Keep the email link private. Repeat this for each separate guest profile.
 
 For distributable installation, run `npm pack ./packages/guest-agent`, install the
-resulting tarball with `npm install -g /path/to/springroll-guest-agent-0.2.0.tgz`,
+resulting tarball with `npm install -g /path/to/springroll-guest-agent-2.0.0.tgz`,
 then use `springroll-guest mcp --client codex` (or `claude-code`) as the stdio
 command. This package is not assumed to exist on the public npm registry.
 

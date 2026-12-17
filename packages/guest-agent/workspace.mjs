@@ -92,7 +92,7 @@ export async function authorize(server, client, launch = openBrowser) {
 
 // Refresh credentials rotate once. Serialize refresh across chats sharing the same
 // local profile, and re-read after locking to pick up another process's rotation.
-async function locked(directory, fn) {
+export async function locked(directory, fn) {
   const file = path.join(directory, "oauth.lock");
   for (let attempt = 0; ; attempt++) {
     try { await writeFile(file, String(process.pid), { flag: "wx", mode: 0o600 }); break; }
@@ -149,7 +149,7 @@ export function workspaceSession({ server, client, directory, identity, launch }
       const binding = state.installed ? "guest" : state.saved.id;
       if (active && active !== binding && !allowChange) throw new Error("Another chat switched workspaces. Check springroll_context before continuing.");
       active = binding;
-      if (state.installed) return { token: identity.token, installation: true };
+      if (state.installed) return { token: identity.token, installation: true, binding: identity.checksum };
       if (state.saved.expires - Date.now() < 45_000) {
         state = await locked(directory, async () => {
           const current = await read();
@@ -162,7 +162,7 @@ export function workspaceSession({ server, client, directory, identity, launch }
           return current;
         });
       }
-      return { token: state.saved.token, installation: false };
+      return { token: state.saved.token, installation: false, binding };
     },
   };
 }
