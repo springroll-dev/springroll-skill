@@ -6,9 +6,17 @@ Deploy from your coding agent and get a live link in the same conversation. [Con
 
 Enable **Deploy when I ask** while connecting. Eligible deployments start immediately. Ask for a plan first whenever you want a review. SpringRoll runs the build. Your agent follows it to READY and returns the checked link. Leave any independent approval to the assigned reviewer.
 
-In a team workspace, grant **Can use** so a colleague can open the live app through the App Portal. For changes, grant **Can edit app** and invite the editor to a specific private branch. Save a version and compare it while the team uses the live release. Publish through the workspace release process. The App Portal link stays the same. SpringRoll Connect handles access to company data separately.
+As the owner of a live team app, continue in that conversation.
+
+> Let a colleague use this app.
+
+Give their work email and review the app, team, recipient and **Can use** permission. With permission to confirm in chat, confirm the exact proposal there or cancel it. New live access goes to an independent reviewer. Ask the agent to check your colleague’s access after review.
+
+For changes, choose **Can edit app** and invite the editor to a specific private branch. Save a version and compare it while the team uses the live release. Publish through the workspace release process. The App Portal link stays the same. SpringRoll Connect handles access to company data separately.
 
 ## Choose your workspace
+
+If your client asks for OAuth scopes, use `springroll:read` for lookup and status and `springroll:deploy` for deployment. Sharing in chat also uses `springroll:write` for the proposal and `springroll:confirm` for submission after your approval. Only administrators who manage members need `springroll:admin` to send a new workspace invitation. Other owners can request an invitation. Sharing with existing members or groups requires no admin scope.
 
 The local Codex and Claude Code plugins require Node 24 and start in a private guest workspace. A hosted client needs access to the source you intend to deploy.
 
