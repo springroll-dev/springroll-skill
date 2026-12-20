@@ -18,11 +18,13 @@ For changes, choose **Can edit app** and invite the editor to a specific private
 
 If your client asks for OAuth scopes, use `springroll:read` for lookup and status and `springroll:deploy` for deployment. Sharing in chat also uses `springroll:write` for the proposal and `springroll:confirm` for submission after your approval. Only administrators who manage members need `springroll:admin` to send a new workspace invitation. Other owners can request an invitation. Sharing with existing members or groups requires no admin scope.
 
-The local Codex and Claude Code plugins require Node 24 and start in a private guest workspace. A hosted client needs access to the source you intend to deploy.
+The local Codex and Claude Code plugins require Node 24. Their stdio bridge starts in a private guest workspace and offers `localProject` for the open folder. A new guest on the packaged defaults reviews a proposal before deployment. For a team app, ask “Connect my team workspace” before sending source. Check the workspace and grant **Deploy when I ask** during sign-in if you want eligible builds to start on request.
+
+Use the plain-language request in any connected client. The shortcut `/springroll deploy` requires the SpringRoll skill. If the client lacks access to your folder, use the local plugin or supply a supported repository and exact pushed revision. Verify the intended app before updating it.
 
 When you have edits ready in the same folder, ask “Deploy this project with SpringRoll.” The local helper remembers which app you deployed on this connection. If you move the project or reconnect, identify the existing app before updating it.
 
-After a guest deployment, ask “Open my app.” SpringRoll opens a private launch in your local browser. To keep your work, ask “Save my apps to my email” and verify the address privately. For a company project, ask “Connect my team workspace” **before** submitting source. Choose the team during browser sign-in. The plugin remembers that connection. Ask to return to the original workspace at any time. Switching keeps apps and ownership in place.
+After a guest deployment, ask “Open my app.” SpringRoll opens a private launch in your local browser. To keep your work, ask “Save my apps to my email” and verify the address privately. The plugin remembers your team connection. Ask to return to the original workspace at any time. Switching keeps apps and ownership in place.
 
 ## Install in Codex
 
@@ -60,6 +62,10 @@ claude plugin list
 
 Start a fresh session to load the update. Check the workspace name before deploying. If you previously connected through a browser, ask to reconnect that workspace. Select the original account during consent. Keep any previous guest profile until you verify which apps it owns. A workspace owner can change your role.
 
+## Connect in ChatGPT
+
+The hosted SpringRoll plugin bundles `https://springroll.dev/api/mcp` and browser OAuth. Choose the workspace that owns the project, then ask which workspace and permissions are active. Provide a supported project attachment through ChatGPT or use an exact pushed revision. If an attachment expires, attach it again. A hosted connection cannot read a folder on your computer.
+
 ## Connect in Claude chat
 
 In Customize → Connectors, add a custom web connector named **SpringRoll** with the URL below. After Claude checks the URL, select **Sign in when needed** and **Use Claude’s published identity**. Choose **Add** and complete SpringRoll consent. In an organization, an owner may first need to enable it. Connect as yourself, enable SpringRoll in the conversation and try the workspace question above. The connector updates on the server. Reconnect when permissions change. [Claude setup and troubleshooting](https://springroll.dev/docs/claude-custom-connector)
@@ -68,7 +74,11 @@ In Customize → Connectors, add a custom web connector named **SpringRoll** wit
 https://springroll.dev/api/mcp
 ```
 
-ChatGPT, Claude and Codex use the same endpoint. Clients that show text receive deployment status, next steps and authorized links. When review is required, check the exact proposal in chat and follow the operation to its receipt. Check the resulting deployment before opening the app. Governance approvals go to the designated human reviewer.
+For Claude web or Desktop, use an exact pushed revision or project files available as text in the conversation. The remote connector has no local folder helper. For uncommitted changes, use the Claude Code plugin in your project.
+
+## Check a deployment or recover an interrupted request
+
+ChatGPT, Claude and Codex use the same endpoint. For missing permission, reconnect to the same workspace, check `springroll_context` and resume the original read. For an interrupted change, find its original receipt with `springroll_resume`. Check `springroll_status` first with the operation ID, then with the deployment ID. A completed request can still be building. At READY, check the workspace, environment, version and launch access before opening the returned link. A Development preview stays separate from the team’s Production release. Governance approvals go to the designated human reviewer.
 
 ## Deploy from a browser
 

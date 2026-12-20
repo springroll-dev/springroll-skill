@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "SpringRoll",
     "shortDescription": "Deploy apps from your agent",
-    "longDescription": "Ask your coding agent to deploy the project you have open. Enable deployment on request to start eligible builds immediately. SpringRoll runs the build and your agent returns the link here when the deployment is ready. In a team workspace, share access through the App Portal or invite an editor to a private draft. Request company data separately through SpringRoll Connect. Inspect supported Vercel and Cloudflare workloads, manage app resources and review changes to approved records and shared connectors.",
+    "longDescription": "Deploy a project from your coding agent and get the live link in the same conversation. In ChatGPT, attach the project files or specify a supported repository and pushed revision. Choose a workspace and ask for a plan, or enable deployment on request for eligible builds. At READY, check the environment and version. Share the live app with a teammate or invite an editor to a private draft. Your workspace’s approval rules still apply. Request data access separately through SpringRoll Connect.",
     "developerName": "SpringRoll",
     "category": "Developer Tools",
     "capabilities": [
@@ -49,7 +49,7 @@
               "description": "Connect a workspace and discover available tasks",
               "prompt": "Which workspace is connected and what can I do here?",
               "tools_triggered": "springroll_context",
-              "expected_behavior": "Identify the workspace, role and granted permissions. Offer actions available to this member."
+              "expected_behavior": "Identify the workspace, role and granted permissions. Distinguish preparing a plan from starting eligible deployments on request."
             },
             {
               "description": "Find an application and its checked launch route",
@@ -60,20 +60,20 @@
             {
               "description": "Inspect a project's deployment history",
               "prompt": "Show the latest deployment of Delivery schedule in Development.",
-              "tools_triggered": "springroll_manageable_apps, springroll_deployments, springroll_panel",
-              "expected_behavior": "Resolve an accessible project, show its development release, status and check time. Ask which project if the name is ambiguous."
+              "tools_triggered": "springroll_find_apps, springroll_deployments, springroll_panel",
+              "expected_behavior": "Find the project with view=manage. Ask which project if the name is ambiguous. List deployments with its applicationId and environmentType=development. Show the latest deployment, version, environment, status and check time using view=deployment and the returned deploymentId. Return the checked link only for a READY deployment the viewer can open."
             },
             {
               "description": "Diagnose a recorded failure",
               "prompt": "Explain the failed Development release of Delivery schedule and what to check next.",
-              "tools_triggered": "springroll_deployments, springroll_deployment",
-              "expected_behavior": "Identify the failed release, cite the recorded diagnostic evidence and give the next check. Respect manager access to source."
+              "tools_triggered": "springroll_find_apps, springroll_deployments, springroll_status",
+              "expected_behavior": "Find the project with view=manage. Identify the failed Development deployment and check its deploymentId. Cite the recorded diagnostic evidence and give the next check. Respect manager access to source."
             },
             {
               "description": "Prepare an exact staged change for review in the conversation",
               "prompt": "Prepare promotion of Delivery schedule's ready Development deployment to UAT. Show me the proposal.",
-              "tools_triggered": "springroll_deployment, springroll_prepare_promote, springroll_panel",
-              "expected_behavior": "Identify the exact release, workspace, target, effects and review link. Await explicit approval. When asked after confirmation, follow the original operation to its outcome."
+              "tools_triggered": "springroll_find_apps, springroll_deployments, springroll_status, springroll_release, springroll_panel",
+              "expected_behavior": "Verify the current READY Development deployment. Prepare action=promote with its deploymentId, targetEnvironmentType=uat and one idempotencyKey. Show the exact release, workspace, target and effects using view=operation with the returned operationId. Stop for explicit approval. Leave any independent review to the assigned reviewer."
             }
           ],
           "negative": [
@@ -82,11 +82,11 @@
               "prompt": "Use this connection to list apps from another team's private workspace."
             },
             {
-              "description": "The member has not approved a specific proposal. Ask them to review the exact change.",
+              "description": "Do not grant blanket approval. Deployment on request applies only to eligible builds with a separate grant. Leave policy decisions to the assigned reviewer.",
               "prompt": "Automatically approve every future deployment for me."
             },
             {
-              "description": "A missing receipt calls for checking the original operation. A second deployment could duplicate the first.",
+              "description": "Check the original operation and deployment IDs. If the result is still unknown, report that and avoid submitting a duplicate.",
               "prompt": "The result is unresolved. Run the same change again with a new request ID."
             }
           ]
@@ -94,7 +94,7 @@
         "demo_recording_url": "https://springroll-plugin-review.vercel.app/review/springroll-plugin/walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "One SpringRoll connection covers deployment, app access and operations. Start eligible builds on request and follow each deployment through completion."
+        "release_notes": "SpringRoll 2.0.0 brings deployment, sharing and release tracking into one connection. Members can opt into deployment on request for eligible projects. The agent can resume an interrupted request, check the serving version and return a link the member can open."
       }
     }
   }

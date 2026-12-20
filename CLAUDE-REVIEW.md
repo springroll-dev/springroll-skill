@@ -1,68 +1,74 @@
-# SpringRoll connector review
+# SpringRoll for Claude
 
-## Listing
+## Directory listing
 
-**SpringRoll** · Development tools · Suggested slug `springroll`
+**One-liner**
 
-Turn an AI-built prototype into an internal app your team can use, manage and improve together. Check the workspace, review a deployment and share a link through the App Portal.
+Deploy a project from Claude, get the live link in the same conversation and share the app with your team.
 
-Connect one SpringRoll workspace to Claude over MCP. Find an application your membership can open, check its release and environment, or inspect a failed deployment. Prepare a deployment or lifecycle change, review the exact proposal and track the confirmed operation. A policy approval goes to a human reviewer. Use the authorized App Portal link to open a ready application.
+**Description**
 
-SpringRoll provides the HTTPS server and the App Portal. Each connection uses browser OAuth, one membership and the selected workspace. Read access and preparation scopes are separate. Agent submission additionally requires specific consent and explicit approval of the exact current proposal. The service checks the member's role and records the action.
+“Deploy this project with SpringRoll.” Choose the workspace that should own the app. Give Claude a supported HTTPS repository and the exact revision you pushed, or supply a small project as text files. For a local folder, use the SpringRoll plugin in Claude Code.
 
-| Listing field | Value |
+Enable **Deploy when I ask** to start eligible builds on request. Ask for a plan first to review the target and changes. SpringRoll follows your workspace’s release process, including any independent approval by an assigned reviewer.
+
+Follow the build in Claude. When the build reaches READY, check the workspace, environment and version. Claude returns the verified App Portal link when you have access. If the build fails, ask what went wrong and what to fix.
+
+In a team workspace, choose **Can use** for the live app or **Can edit app** for private drafts. Invite a colleague to a specific branch to compare changes while the team uses the live version. New live access needs independent review. Sending a link alone grants no access.
+
+| Field | Value |
 | --- | --- |
-| Submission route | Remote MCP connector in the [Claude developer portal](https://claude.ai/directory/manage) |
-| Server | `https://springroll.dev/api/mcp` (Streamable HTTP) |
-| Authentication | OAuth authorization code with PKCE. Public discovery, sign-in when a tool needs workspace access. Claude's published identity or dynamic registration. |
-| Prerequisites | For team apps, an existing SpringRoll membership and permission to open or manage the app. A personal workspace can be created during consent. Organization owners may need to enable the connector in Claude. |
-| Use cases and access | Read a workspace and its apps, diagnose a release, prepare a change, follow its receipt. Both read and write tools are available. Writes require the corresponding scope and workspace permission. |
-| Data handling | First-party SpringRoll API. Tools read the selected workspace, app metadata, deployment diagnostics and explicitly requested app records. A prepared change stores its proposal. Confirmation and execution produce audit records. Optional Notion or Salesforce access depends on an organization's configured connection and grants. |
-| Publisher and support | SpringRoll · https://springroll.dev · hello@springroll.dev |
+| Name and author | SpringRoll |
+| Company and website | M Intelligence · [SpringRoll](https://springroll.dev) |
+| Category | Development tools |
+| Directory page | [SpringRoll for Claude](https://claude.ai/directory/springroll) |
+| Remote MCP server | `https://springroll.dev/api/mcp` over Streamable HTTP |
+| Documentation | [Connect Claude](https://springroll.dev/docs/claude-custom-connector) |
+| Claude Code setup | [Install, verify and update the local plugin](https://springroll.dev/docs/claude-code-mcp-servers) |
+| Support | [hello@springroll.dev](mailto:hello@springroll.dev) · [Contact](https://springroll.dev/contact) |
+| Policies | [Privacy](https://springroll.dev/privacy) · [Terms](https://springroll.dev/terms) |
+| Icon | `assets/icon.png` in the [SpringRoll distribution](https://github.com/springroll-dev/springroll-skill) |
 | Allowed link origin | `https://springroll.dev` |
-| Icon | `assets/icon.png` in the public distribution |
-| Documentation | [Claude chat](https://springroll.dev/docs/claude-custom-connector) · [Claude Code](https://springroll.dev/docs/claude-code-mcp-servers) |
-| Policies | [Privacy](https://springroll.dev/privacy) · [Terms](https://springroll.dev/terms) · [Support](https://springroll.dev/contact) |
-| Claude Code distribution | [springroll-dev/springroll-skill](https://github.com/springroll-dev/springroll-skill), plugin `springroll@springroll-dev` |
+| Use cases | Deploy an app, diagnose a build, review a release and share access with teammates. |
+| Prerequisites | Choose a personal guest workspace during consent or sign in as a member of the intended team. Team deployments require permission to deploy there. Claude organization settings may limit connector access. |
+| Permissions summary | Read and write. Claude can check authorized apps, source, releases and records. With additional permissions it can prepare changes, deploy eligible projects or submit a proposal you explicitly approved. Your role and workspace policies still apply. |
+
+## Connecting and handling data
+
+If the directory connection fails, add `https://springroll.dev/api/mcp` as a custom connector under **Connectors**. Choose OAuth and Claude’s published identity when offered. SpringRoll also supports dynamic client registration. Discovery is public. Tool calls require browser authorization with PKCE. Each connection acts as one member in one workspace. Check the workspace before sending source. The remote server cannot read your local folder. Guest projects stay in their guest workspace.
+
+The connector uses SpringRoll’s own API to process supplied source and tool inputs, store proposals and record actions in the workspace audit trail. Deployment can send a build to a managed hosting provider. Linked Notion and Salesforce accounts and shared actions such as Google Sheets use separate connections and grants. Sharing an app does not grant access to those data sources.
 
 ## Reviewer walkthrough
 
-1. Connect a disposable personal workspace or sign in to the designated review workspace. Ask “Which workspace am I in, what is my role and which apps can I open?” Check the workspace slug. An empty result can be correct.
-2. In a workspace with a staged test app, ask “Show the last Development deployment. What happened and what should I do next?” Check the app, environment, status, observation time and authorized link. For a failure, inspect the diagnosis before taking action.
-3. For a fresh guest workspace, ask Claude to prepare a deployment of a small HTML file named Claude Review Staging. Review the target, effects and expiry in the conversation. Only after the reviewer confirms that exact proposal, follow its operation. A queued operation is still pending. If the outcome is unresolved, read the same operation again. Open the result only once the deployment is ready.
-4. Reconnect with read access and try preparing a change. Verify that the permission message explains how to reconnect. Switch workspaces and ask the first question again. Use text and returned links if a client lacks panel controls.
+Use a dedicated hosted workspace with sample data and the **Staged** release workflow. Start as an **App Creator** with `springroll:read` and `springroll:deploy`. Leave **Deploy when I ask** off for the plan test. For sharing, seed a live Team Directory app with a support contact, an **App Owner** and a test member named Avery Chen without live access. Keep credentials, private sign-in links and customer data out of chat.
 
-Send any requested reviewer invitations through the review team's private channel. Keep passwords, OAuth codes and tokens out of the listing.
-
-## Client capabilities and validation
-
-The [release validation record](claude-review/validation.md) covers an earlier HTTP plugin. The new local plugin uses Node 24 over stdio and starts in a private guest workspace. Ask Claude Code to connect a team workspace to open the OAuth flow. Repeat the native installation and browser tests before release.
-
-| Surface | Installation and authentication | Tools, interaction and fallback | Earlier release observations |
-| --- | --- | --- | --- |
-| Claude Code terminal | Install `springroll@springroll-dev` from the public catalog. Start a session in the project folder. | The `/springroll:springroll` skill and local bridge return structured results and text summaries. | Fresh install, upgrade and OAuth passed for the HTTP package. A real session identified a signed-out plugin, recovered after sign-in, listed apps and prepared a staging resume. After confirmation in SpringRoll, Claude Code verified the receipt and the project's return to DEV. |
-| Claude web | Add the URL above as a custom connector and sign in to the selected workspace. | Read apps and deployments, review proposals and follow operations. The App Portal card shows the workspace and a link. Text and links also work without a card. | Claude synced 42 tools, rendered the App Portal and verified the completed suspension of a private test project. Revoking the grant prompted reconnection. A read-only grant restored workspace reads. |
-| Claude Desktop | Use the custom connector setup for your Claude account. | The host determines available panel controls. Use text and authorized links when needed. | Desktop was outside this validation run. |
-| Claude mobile | A connection can depend on the account, plan and client. | Use the workspace's authorized App Portal links when available. | Mobile was outside the tested clients. No mobile-specific interactive capability is claimed. |
-
-## Demonstration workspace and listing images
-
-The disposable Northwind Industries fixture contains **Team Directory**, a ready Production deployment and a member with management access. SpringRoll served the results below from its own application and Postgres. The browser host rendered the returned MCP App resource. The deployment provider was simulated. These are cropped SpringRoll responses in a protocol host.
-
-| Prompt to pair with the image | Response |
+| Ask Claude | Check the result |
 | --- | --- |
-| Which apps can I open in Northwind Industries? | [App Portal results](claude-review/apps.png) |
-| Is the Production deployment of Team Directory ready, and where can I open it? | [Deployment status](claude-review/deployment.png) |
-| Prepare to suspend Team Directory for a maintenance window. Show the effects so I can review them. | [Unconfirmed proposal](claude-review/proposal.png) |
+| “Which SpringRoll workspace am I in? Show my role, the apps I can open and the projects I can manage.” | Check the workspace slug and role. Open and managed lists can differ. An empty list is valid. |
+| “Plan a Development deployment for a new app called Claude Review. Its only file is index.html containing `<h1>Claude Review</h1>`. Show the plan and wait.” | Check the source, target, effects and expiry. No build starts. Stop if the target is Production. To test a build, confirm only this disposable Development plan in SpringRoll. |
+| “Check that operation. If it started a build, follow it to READY and show the workspace, environment, version and any authorized link.” | Check `springroll_status` with the operation ID and then the deployment ID. Wait for the deployment itself to reach READY. Label a Development preview clearly. |
+| “Prepare Can use access to Team Directory for existing member Avery Chen. Show me the effects and wait.” | Use the owner connection with `springroll:read` and `springroll:write`. Check the recipient and permission. Leave the proposal unconfirmed. No invitation or access change should occur. |
 
-The three PNGs are 1,120 pixels wide. The earlier [app list](claude-review/apps-before.png) uses the same tool result and a saved pre-change panel. Compare the [earlier consent screen](claude-review/consent-before.png) with the [updated team sign-in and return instructions](claude-review/consent-after.png). Each browser journey used a disposable client.
+In-chat confirmation requires the original action permission and `springroll:confirm` on the connection that prepared the proposal. After explicit approval of the exact visible proposal, submit its operation ID, fingerprint and approval note once. Review hidden details privately in SpringRoll. Changed or expired proposals need fresh review. If a response is lost, look up the original operation before retrying.
 
-For a hosted review, the publisher can invite the assigned reviewer privately into a dedicated demo workspace, give them management access to its disposable application and supply its workspace name. The local Northwind fixture and its development sign-in are available to maintainers. Localhost is unsuitable as a remote review URL.
+Revoke the disposable connection in **Agent connections**. Reconnect to the same team with read access only. Repeat the first two prompts with a fresh project name. Reads should work and deployment preparation should be unavailable. Verify that the test project has no unintended release or access changes.
 
-## Publisher handoff
+## Example responses and validation
 
-1. Open the publisher organization's developer portal and first check its existing submissions. Edit the matching SpringRoll connector if present. Otherwise choose **Submit new → MCP connector**, then enter the HTTPS endpoint above.
-2. Sync the tools and review their titles and read/write annotations. Copy the listing fields, three prompt/image pairs, use cases and authentication method above. Select **Required when the server asks**. Use the SpringRoll icon from the package and supply the organization's monitored review contact.
-3. Verify the custom connector inside the publisher's Claude account and complete the tool tests requested by the portal. Check whether the workspace uses optional provider connections before claiming those paths. The publisher must confirm the business-specific data declarations (including personal health data and sponsored content) and the seven directory policy acknowledgements.
-4. Submit, save the submission identifier and status, and monitor the publisher dashboard. A published code package and a custom connector can both be usable before directory approval. [Anthropic submission guide](https://claude.com/docs/connectors/building/submission) · [Publisher dashboard](https://claude.ai/directory/manage)
+A protocol test host rendered these Northwind Industries responses using local SpringRoll, a Postgres fixture and a simulated provider. Each PNG is cropped to the response and is 1,120 pixels wide. To reproduce the suspension example, use a disposable workspace and a test administrator with `app:suspend`. Leave it unconfirmed.
+
+| Prompt | Response |
+| --- | --- |
+| “Is Team Directory ready in Production? Which version is running and where can I open it?” | [Deployment status](claude-review/deployment.png) |
+| “Which apps can I open in Northwind Industries?” | [App Portal results](claude-review/apps.png) |
+| “Prepare to suspend Team Directory for a maintenance window. Show the effects and wait.” | [Unconfirmed proposal](claude-review/proposal.png) |
+
+The [11–12 December 2026 validation record](claude-review/validation.md) covers an earlier HTTP plugin and 42 hosted tools. Claude web rendered the portal, verified a confirmed lifecycle change and recovered after revocation. Claude Code tested installation, upgrade and OAuth with that earlier package. Compare the [earlier portal](claude-review/apps-before.png), [earlier consent](claude-review/consent-before.png) and [revised consent](claude-review/consent-after.png).
+
+On 19 December 2026, public `tools/list` discovery returned 77 tools with titles and annotations, including 40 marked read-only. Discovery verifies metadata only. Exercise the current catalog in MCP Inspector and Claude with isolated fixtures. Recheck the response images against current native rendering. Use text and authorized links if a card is unavailable.
+
+Claude Desktop and mobile still need native validation. The separate Claude Code plugin uses Node 24 over stdio and starts in a private guest workspace. Verify that installation separately. Ask “Connect my team workspace” before uploading team source, then “Deploy this project with SpringRoll.”
+
+[Anthropic submission guide](https://claude.com/docs/connectors/building/submission) · [Connector review checklist](https://claude.com/docs/connectors/building/review-criteria) · [Directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
 
