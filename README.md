@@ -20,6 +20,12 @@ For changes, choose **Can edit app** and invite the editor to a specific private
 2. Open your working copy. Ask Codex to show the folder and one change you can verify. Ask “Deploy this project with SpringRoll.” At READY, check the workspace, environment and version, then open the link in chat. [Check that Codex deployed the right copy](https://springroll.dev/blog/deploy-openai-codex-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=codex_release#bind-the-deployment-to-the-change).
 3. Try the Production link with an approved colleague. For a concrete example, [see who could read a $1,200 purchase request](https://springroll.dev/blog/purchase-approval-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=purchase_test). Someone who can open the app may still be unable to read the order.
 
+## Create an app without writing code
+
+Start with a task someone on your team repeats. Tell Codex who needs the app, what they should see and what happens next. Ask it to build a version with fictional data. Try the result together and describe the changes you want in plain language.
+
+Explore [apps you can create for sales operations](https://springroll.dev/platform/sales-ops?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=sales_ops) or [browse ideas by industry](https://springroll.dev/platform/industries?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=industry_ideas). Sign up to deploy your own project from your coding agent or choose a sample to set up in your team workspace. Once it’s live, use **Can use** to share the App Portal link with a colleague.
+
 ## Choose your workspace
 
 If your client asks for OAuth scopes, use `springroll:read` for lookup and status and `springroll:deploy` for deployment. Sharing in chat also uses `springroll:write` for the proposal and `springroll:confirm` for submission after your approval. Only administrators who manage members need `springroll:admin` to send a new workspace invitation. Other owners can request an invitation. Sharing with existing members or groups requires no admin scope.
