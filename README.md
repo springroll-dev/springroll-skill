@@ -14,6 +14,12 @@ Give their work email and review the app, team, recipient and **Can use** permis
 
 For changes, choose **Can edit app** and invite the editor to a specific private branch. Save a version and compare it while the team uses the live release. Publish through the workspace release process. The App Portal link stays the same. SpringRoll Connect handles access to company data separately.
 
+## Get a team link from Codex
+
+1. [Connect Codex to a team workspace](https://springroll.dev/docs/codex-mcp-servers?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=codex_setup). New here? Choose **Create a free account**, open the email link and select your workspace. Check the connected workspace in chat before sending source.
+2. Open your working copy. Ask Codex to show the folder and one change you can verify. Ask “Deploy this project with SpringRoll.” At READY, check the workspace, environment and version, then open the link in chat. [Check that Codex deployed the right copy](https://springroll.dev/blog/deploy-openai-codex-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=codex_release#bind-the-deployment-to-the-change).
+3. Try the Production link with an approved colleague. For a concrete example, [see who could read a $1,200 purchase request](https://springroll.dev/blog/purchase-approval-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=purchase_test). Someone who can open the app may still be unable to read the order.
+
 ## Choose your workspace
 
 If your client asks for OAuth scopes, use `springroll:read` for lookup and status and `springroll:deploy` for deployment. Sharing in chat also uses `springroll:write` for the proposal and `springroll:confirm` for submission after your approval. Only administrators who manage members need `springroll:admin` to send a new workspace invitation. Other owners can request an invitation. Sharing with existing members or groups requires no admin scope.
