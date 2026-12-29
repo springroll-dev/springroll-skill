@@ -5,7 +5,7 @@ description: Deploy the current project from a coding agent and return the live 
 
 # SpringRoll
 
-For “Deploy this project with SpringRoll.” use the active project. If the source and workspace are clear, call `springroll_deploy_project` with one fresh idempotency key for the request. Do not ask for a plan review up front. SpringRoll checks the connection, workspace policy, source and hosting. Follow the receipt through READY and return the checked link in this conversation. A link alone grants no access.
+For a deployment request, use the active project. If the prompt includes a setup guide, reuse the working SpringRoll connection. Follow the guide only if setup is missing. If the source and workspace are clear, call `springroll_deploy_project` with one fresh idempotency key for the request. Do not ask for a plan review up front. SpringRoll checks the connection, workspace policy, source and hosting. Follow the receipt through READY and return the checked link in this conversation. A link alone grants no access.
 
 Check the advertised source options. Without `localProject`, a hosted connection cannot read the member’s folder. Use a supported HTTPS repository with its exact pushed revision in `ref`, a file map or a native ChatGPT attachment. Ask for missing source before deploying. For a lost response use `springroll_resume` and `springroll_status` before retrying. Preserve the original key and source for an identical retry.
 
@@ -81,6 +81,15 @@ A guest connection owns a durable workspace with normal member capabilities. For
 2. For a governed read, discover published datasets and fields with `springroll_connect` with `view=products`. This includes mapped Google Sheets ranges. Use `springroll_connect_prepare_access` with the product slug, the fewest qualified fields, purpose and an idempotency key. Show the complete field list including prior requests. Warn before submitting an expansion because it pauses existing access. Review requests embedded in deployment manifests as well.
 3. For a native API, use `springroll_connect` with `view=connectors` and `springroll_connect_prepare_native_access`. Confirm the exact methods and paths, purpose, hours from submission, and requests per minute. Omit wildcards, secrets and query parameters. Native permissions cannot mask fields or filter rows.
 4. Submitting an app access request requires the optional `springroll:connect` permission. Follow the exact proposal confirmation rules below. Poll `springroll_status` for the filing receipt. Share its review URL. Only another authorized person may decide it in SpringRoll. Check the grant ID with `springroll_connect` with `view=grants` and use `springroll_connect` with `view=inspect` to check a particular call without sending it. Never infer approval from a completed submission. Respect current limits, expiry and any required member session.
+
+### Show Google Sheets data in the live app
+
+Only start this path when the user asks. Keep it out of the deployment receipt and sharing steps.
+
+1. Reuse the checked team, app, environment and App Portal link. Call `springroll_connect` with `view=sheets`, `application` and `environmentType`. Match the published range to the request. If ambiguous, ask which one and pass its `dataProduct` slug.
+2. If there is no published range, help the data owner publish a tested mapping. For a first sheet, guide the administrator through the private setup link, Google Cloud web client, restricted Picker key, spreadsheet, tab, bounded range and test. Keep credentials in Connect. Reading requires no update action. Resume the same check after sign-in and publication.
+3. Confirm the minimum columns and purpose. Use the existing grant or the request process above, with the preselected form as a fallback. Wait on a pending request. Explain a rejection, revocation or expiry before proposing any new action. Never resubmit to check progress.
+4. Repeat `view=sheets` with `dataProduct` and qualified `fields`. Use only the returned approved scope. Inspect the project and reuse a working read. Otherwise add the returned query on the server, keep tokens private, pass the current member session when required and render the requested values. Follow the team's release process for an authorized update to the same app. Open the original link and verify an actual value. If blocked, report what remains and who can check it. A permission check alone cannot prove the app displays data.
 
 ## Use a shared connector action as the connected member
 

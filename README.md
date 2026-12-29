@@ -2,7 +2,7 @@
 
 Deploy from your coding agent and get a live link in the same conversation. [Connect your agent](https://springroll.dev/?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=assistant#deploy) and open your project. For a team app, connect the team workspace before sending any source.
 
-> Deploy this project with SpringRoll.
+> Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.
 
 Enable **Deploy when I ask** while connecting. Eligible deployments start immediately. Ask for a plan first whenever you want a review. SpringRoll runs the build. Your agent follows it to READY and returns the checked link. Leave any independent approval to the assigned reviewer.
 
@@ -17,7 +17,7 @@ For changes, choose **Can edit app** and invite the editor to a specific private
 ## Get a team link from Codex
 
 1. [Connect Codex to a team workspace](https://springroll.dev/docs/codex-mcp-servers?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=codex_setup). New here? Choose **Create a free account**, open the email link and select your workspace. Check the connected workspace in chat before sending source.
-2. Open your working copy. Ask Codex to show the folder and one change you can verify. Ask “Deploy this project with SpringRoll.” At READY, check the workspace, environment and version, then open the link in chat. [Check that Codex deployed the right copy](https://springroll.dev/blog/deploy-openai-codex-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=codex_release#bind-the-deployment-to-the-change).
+2. Open your working copy. Ask Codex to show the folder and one change you can verify. Ask “Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.” At READY, check the workspace, environment and version, then open the link in chat. [Check that Codex deployed the right copy](https://springroll.dev/blog/deploy-openai-codex-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=codex_release#bind-the-deployment-to-the-change).
 3. Try the Production link with an approved colleague. For a concrete example, [see who could read a $1,200 purchase request](https://springroll.dev/blog/purchase-approval-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=purchase_test). Someone who can open the app may still be unable to read the order.
 
 ## Create an app without writing code
@@ -34,7 +34,7 @@ The local Codex and Claude Code plugins require Node 24. Their stdio bridge star
 
 Use the plain-language request in any connected client. The shortcut `/springroll deploy` requires the SpringRoll skill. If the client lacks access to your folder, use the local plugin or supply a supported repository and exact pushed revision. Verify the intended app before updating it.
 
-When you have edits ready in the same folder, ask “Deploy this project with SpringRoll.” The local helper remembers which app you deployed on this connection. If you move the project or reconnect, identify the existing app before updating it.
+When you have edits ready in the same folder, ask “Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.” The local helper remembers which app you deployed on this connection. If you move the project or reconnect, identify the existing app before updating it.
 
 After a guest deployment, ask “Open my app.” SpringRoll opens a private launch in your local browser. To keep your work, ask “Save my apps to my email” and verify the address privately. The plugin remembers your team connection. Ask to return to the original workspace at any time. Switching keeps apps and ownership in place.
 

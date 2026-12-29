@@ -8,7 +8,7 @@ Deploy a project from Claude, get the live link in the same conversation and sha
 
 **Description**
 
-“Deploy this project with SpringRoll.” Choose the workspace that should own the app. Give Claude a supported HTTPS repository and the exact revision you pushed, or supply a small project as text files. For a local folder, use the SpringRoll plugin in Claude Code.
+“Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.” Choose the workspace that should own the app. Give Claude a supported HTTPS repository and the exact revision you pushed, or supply a small project as text files. For a local folder, use the SpringRoll plugin in Claude Code.
 
 Enable **Deploy when I ask** to start eligible builds on request. Ask for a plan first to review the target and changes. SpringRoll follows your workspace’s release process, including any independent approval by an assigned reviewer.
 
@@ -68,7 +68,7 @@ The [11–12 December 2026 validation record](claude-review/validation.md) cover
 
 On 19 December 2026, public `tools/list` discovery returned 77 tools with titles and annotations, including 40 marked read-only. Discovery verifies metadata only. Exercise the current catalog in MCP Inspector and Claude with isolated fixtures. Recheck the response images against current native rendering. Use text and authorized links if a card is unavailable.
 
-Claude Desktop and mobile still need native validation. The separate Claude Code plugin uses Node 24 over stdio and starts in a private guest workspace. Verify that installation separately. Ask “Connect my team workspace” before uploading team source, then “Deploy this project with SpringRoll.”
+Claude Desktop and mobile still need native validation. The separate Claude Code plugin uses Node 24 over stdio and starts in a private guest workspace. Verify that installation separately. Ask “Connect my team workspace” before uploading team source, then “Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.”
 
 [Anthropic submission guide](https://claude.com/docs/connectors/building/submission) · [Connector review checklist](https://claude.com/docs/connectors/building/review-criteria) · [Directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
 

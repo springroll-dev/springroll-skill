@@ -31,7 +31,7 @@
     "privacyPolicyURL": "https://springroll.dev/privacy",
     "termsOfServiceURL": "https://springroll.dev/terms",
     "defaultPrompt": [
-      "Deploy this project with SpringRoll.",
+      "Deploy this project with SpringRoll. If needed, follow https://springroll.dev/platform/deploy.md to connect first.",
       "Who can open my app in the App Portal?",
       "Explain why my latest deployment failed."
     ],

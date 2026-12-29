@@ -11,7 +11,7 @@ on SpringRoll servers running the matching release and migrations.
 
 The packaged Codex and Claude Code plugins include this helper. Start the
 client in the project folder. For a team app, connect the team workspace first.
-Ask “Deploy this project with SpringRoll.”
+Ask “Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.”
 Add `--allow-automatic-deploy` to the helper command when creating a new guest
 profile to start eligible builds on request, including direct Production releases.
 Omit it for review first. Existing profiles keep their original permissions.
