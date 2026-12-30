@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "springroll": {
+      "url": "https://springroll.dev/api/mcp"
+    }
+  }
+}

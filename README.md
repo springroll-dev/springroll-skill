@@ -20,6 +20,12 @@ For changes, choose **Can edit app** and invite the editor to a specific private
 2. Open your working copy. Ask Codex to show the folder and one change you can verify. Ask “Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.” At READY, check the workspace, environment and version, then open the link in chat. [Check that Codex deployed the right copy](https://springroll.dev/blog/deploy-openai-codex-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=codex_release#bind-the-deployment-to-the-change).
 3. Try the Production link with an approved colleague. For a concrete example, [see who could read a $1,200 purchase request](https://springroll.dev/blog/purchase-approval-app?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=purchase_test). Someone who can open the app may still be unable to read the order.
 
+## Deploy the project open in Cursor
+
+Use the [Cursor setup guide](https://springroll.dev/docs/cursor-mcp-servers?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=cursor_setup) to connect directly. If you are testing the Cursor plugin from this repository, it already includes the remote server in `mcp.json`. Use one connection. Sign in and ask Cursor which workspace it can see before sending source.
+
+Open your own project and ask “Deploy this project with SpringRoll.” Check that Cursor can read the intended folder. When SpringRoll reports READY, check the workspace, environment and version on the receipt. Open the link in chat and verify a change you recognize. For team use, start in the team workspace and follow the sharing steps above. Guest projects stay in their guest workspace.
+
 ## Create an app without writing code
 
 Start with a task someone on your team repeats. Tell Codex who needs the app, what they should see and what happens next. Ask it to build a version with fictional data. Try the result together and describe the changes you want in plain language.

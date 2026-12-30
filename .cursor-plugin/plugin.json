@@ -1,0 +1,12 @@
+{
+  "name": "springroll",
+  "version": "2.0.0",
+  "description": "Deploy the project open in Cursor and get a checked live link back in chat. Share the app with your team and edit the next version privately.",
+  "author": { "name": "SpringRoll", "email": "hello@springroll.dev" },
+  "homepage": "https://springroll.dev/docs/cursor-mcp-servers",
+  "repository": "https://github.com/springroll-dev/springroll-skill",
+  "logo": "assets/icon.png",
+  "keywords": ["deployment", "internal-tools", "mcp"],
+  "skills": ["./skills/springroll"],
+  "mcpServers": "./mcp.json"
+}

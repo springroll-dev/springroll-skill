@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pluginVersion": "2.0.0",
-  "sourceCommit": "8e307f030db016470689ed840f53c8813c94b6e7",
+  "sourceCommit": "17db55ce8c8603974722408afed3fac3eed7bb4f",
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
     "sha256": "2a92195aa61bdd9e49af48f7fe1be62fc9af15802402a73a77d22ccd039fa473"
@@ -12,9 +12,10 @@
     ".claude-plugin/stdio.json": "36484a0470a3c46375512c2449325e48a2c5c447e12ea9902da4e035f22df6fa",
     ".codex-plugin/plugin.json": "8084415b6c3a1f54a5fa9ba956a8bd0e3a1899d24e2ba018084f95325aa8536c",
     ".codex-plugin/stdio.json": "bb75300b8d00852310cb40fe3ba01465841c02e6662b41aa96ee6e0da44e41c5",
+    ".cursor-plugin/plugin.json": "107e8078032ac5cd2272f87637cebdcb65ea2daab940badbd3d31cc023c8a449",
     "CLAUDE-REVIEW.md": "481afc0589db9296207589c0262ef0ff8c1f2c0ef4c1909ed85f325ead4dfb89",
     "LICENSE": "da58d7eba0be2cab06901d9f9bd6c7c7e46bccfe1b471b0119e1d6419578ff93",
-    "README.md": "24c7422cd3d613a959ead828d5f2c0a6dcfff360f874e7a8359c1a006b12b966",
+    "README.md": "eb31566b956f408dd50ed539dccd37ee04ea98d9f73396fe16f4861cb3247437",
     "assets/icon.png": "033d47e5df865fac0d0478a283c8431846103c65ade098256b7c751e6c6b7333",
     "assets/logo.png": "623662b22393666178c1ad6f70d3a73c83363d2f49aee1b9ad9830530636e6cf",
     "claude-review/apps-before.png": "594ed9fba32a113bff709cde10e9b61b24d2dd004c249081804b373ec6be31ac",
@@ -25,6 +26,7 @@
     "claude-review/proposal.png": "6465a87cc3f7c5b83c033886d42f64ddec7bb1fb904d0d6b7b6634b01ca9f158",
     "claude-review/validation.md": "b9cfa8c2bb8f592ce4a6aaabc6da5782030b6f25ea29277557d7bba26cac86c7",
     "delegated-chatgpt-confirmation.md": "5a7ca1a00c939a17db921322613747154245231eaef673960fa9fef872e42bc1",
+    "mcp.json": "e5ee9bdc435d3a268f97f73e6bb33d9543fe84f7a6f1eaf1691bde083a65b454",
     "packages/guest-agent/README.md": "bad1d6307ad5acdec49fa4a14bf0a38ecd08912fcc7dfda1e9d1d9e6a437f136",
     "packages/guest-agent/bin.mjs": "064218c6174ca85ff66b2733c98de73181afec882ac817a2ebe3acd792287436",
     "packages/guest-agent/destination.mjs": "f45c923f306a62d518ad564ed0a50b193060d5c8c28cf25cf6072fbfd33711c0",
