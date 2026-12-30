@@ -32,6 +32,12 @@ Start with a task someone on your team repeats. Tell Codex who needs the app, wh
 
 Explore [apps you can create for sales operations](https://springroll.dev/platform/sales-ops?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=sales_ops) or [browse ideas by industry](https://springroll.dev/platform/industries?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=industry_ideas). Sign up to deploy your own project from your coding agent or choose a sample to set up in your team workspace. Once it’s live, use **Can use** to share the App Portal link with a colleague.
 
+## Check the deployment with a colleague
+
+Use the [two-account deployment exercise](https://springroll.dev/blog/test-a-coding-agent-deployment?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=review_exercise) to check access and reopen the same link after a release. [Estimate deployment costs](https://springroll.dev/blog/app-deployment-cost-calculator?utm_source=github&utm_medium=referral&utm_campaign=springroll_skill&utm_content=cost_estimate) before moving a team app.
+
+Follow the [weekly deployment digest](https://springroll.dev/blog/weekly.xml) in an Atom reader. It groups new engineering guides and platform comparisons by publication week.
+
 ## Choose your workspace
 
 If your client asks for OAuth scopes, use `springroll:read` for lookup and status and `springroll:deploy` for deployment. Sharing in chat also uses `springroll:write` for the proposal and `springroll:confirm` for submission after your approval. Only administrators who manage members need `springroll:admin` to send a new workspace invitation. Other owners can request an invitation. Sharing with existing members or groups requires no admin scope.

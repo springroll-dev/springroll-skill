@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pluginVersion": "2.0.0",
-  "sourceCommit": "17db55ce8c8603974722408afed3fac3eed7bb4f",
+  "sourceCommit": "32e46f824051fef78848f73d60fc0bbe403c54f3",
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
     "sha256": "2a92195aa61bdd9e49af48f7fe1be62fc9af15802402a73a77d22ccd039fa473"
@@ -15,7 +15,7 @@
     ".cursor-plugin/plugin.json": "107e8078032ac5cd2272f87637cebdcb65ea2daab940badbd3d31cc023c8a449",
     "CLAUDE-REVIEW.md": "481afc0589db9296207589c0262ef0ff8c1f2c0ef4c1909ed85f325ead4dfb89",
     "LICENSE": "da58d7eba0be2cab06901d9f9bd6c7c7e46bccfe1b471b0119e1d6419578ff93",
-    "README.md": "eb31566b956f408dd50ed539dccd37ee04ea98d9f73396fe16f4861cb3247437",
+    "README.md": "4da0e891dba5d51a5a4c02be9902efdcf58bc2ee845ae8c64ba77af00ce64ed2",
     "assets/icon.png": "033d47e5df865fac0d0478a283c8431846103c65ade098256b7c751e6c6b7333",
     "assets/logo.png": "623662b22393666178c1ad6f70d3a73c83363d2f49aee1b9ad9830530636e6cf",
     "claude-review/apps-before.png": "594ed9fba32a113bff709cde10e9b61b24d2dd004c249081804b373ec6be31ac",
