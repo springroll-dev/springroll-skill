@@ -10,7 +10,7 @@ Deploy a project from Claude, get the live link in the same conversation and sha
 
 “Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.” Choose the workspace that should own the app. Give Claude a supported HTTPS repository and the exact revision you pushed, or supply a small project as text files. For a local folder, use the SpringRoll plugin in Claude Code.
 
-Enable **Deploy when I ask** to start eligible builds on request. Ask for a plan first to review the target and changes. SpringRoll follows your workspace’s release process, including any independent approval by an assigned reviewer.
+Eligible builds start when you ask. Direct releases go to Production. Staged releases start in Development. Ask for a plan first to review the target and changes. SpringRoll follows your workspace’s release process, including any independent approval by an assigned reviewer.
 
 Follow the build in Claude. When the build reaches READY, check the workspace, environment and version. Claude returns the verified App Portal link when you have access. If the build fails, ask what went wrong and what to fix.
 
@@ -31,7 +31,7 @@ In a team workspace, choose **Can use** for the live app or **Can edit app** for
 | Allowed link origin | `https://springroll.dev` |
 | Use cases | Deploy an app, diagnose a build, review a release and share access with teammates. |
 | Prerequisites | Choose a personal guest workspace during consent or sign in as a member of the intended team. Team deployments require permission to deploy there. Claude organization settings may limit connector access. |
-| Permissions summary | Read and write. Claude can check authorized apps, source, releases and records. With additional permissions it can prepare changes, deploy eligible projects or submit a proposal you explicitly approved. Your role and workspace policies still apply. |
+| Permissions summary | Read and write. Claude can check authorized apps, source, releases and records. Deployment access starts eligible builds on request. Submitting a reviewed proposal in chat requires separate permission and explicit approval. Your role and workspace policies still apply. |
 
 ## Connecting and handling data
 
@@ -41,11 +41,12 @@ The connector uses SpringRoll’s own API to process supplied source and tool in
 
 ## Reviewer walkthrough
 
-Use a dedicated hosted workspace with sample data and the **Staged** release workflow. Start as an **App Creator** with `springroll:read` and `springroll:deploy`. Leave **Deploy when I ask** off for the plan test. For sharing, seed a live Team Directory app with a support contact, an **App Owner** and a test member named Avery Chen without live access. Keep credentials, private sign-in links and customer data out of chat.
+Use a dedicated hosted workspace with sample data and the **Staged** release workflow. Start as an **App Creator** with `springroll:read` and `springroll:deploy`. Use that same connection for deployment requests and plans. For sharing, seed a live Team Directory app with a support contact, an **App Owner** and a test member named Avery Chen without live access. Keep credentials, private sign-in links and customer data out of chat.
 
 | Ask Claude | Check the result |
 | --- | --- |
 | “Which SpringRoll workspace am I in? Show my role, the apps I can open and the projects I can manage.” | Check the workspace slug and role. Open and managed lists can differ. An empty list is valid. |
+| “Deploy a new app called Claude Sample with an index.html file containing `<h1>Claude Sample</h1>`.” | Use `springroll_deploy_project`. Check that one eligible Development build queues on the first request. Follow the operation and deployment to READY. |
 | “Plan a Development deployment for a new app called Claude Review. Its only file is index.html containing `<h1>Claude Review</h1>`. Show the plan and wait.” | Check the source, target, effects and expiry. No build starts. Stop if the target is Production. To test a build, confirm only this disposable Development plan in SpringRoll. |
 | “Check that operation. If it started a build, follow it to READY and show the workspace, environment, version and any authorized link.” | Check `springroll_status` with the operation ID and then the deployment ID. Wait for the deployment itself to reach READY. Label a Development preview clearly. |
 | “Prepare Can use access to Team Directory for existing member Avery Chen. Show me the effects and wait.” | Use the owner connection with `springroll:read` and `springroll:write`. Check the recipient and permission. Leave the proposal unconfirmed. No invitation or access change should occur. |

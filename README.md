@@ -4,7 +4,7 @@ Deploy from your coding agent and get a live link in the same conversation. [Con
 
 > Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.
 
-Enable **Deploy when I ask** while connecting. Eligible deployments start immediately. Ask for a plan first whenever you want a review. SpringRoll runs the build. Your agent follows it to READY and returns the checked link. Leave any independent approval to the assigned reviewer.
+Eligible deployments start when you ask. Direct releases go to Production. Staged releases start in Development. Ask for a plan first whenever you want a review. SpringRoll runs the build. Your agent follows it to READY and returns the checked link. Leave any independent approval to the assigned reviewer.
 
 As the owner of a live team app, continue in that conversation.
 
@@ -42,7 +42,7 @@ Follow the [weekly deployment digest](https://springroll.dev/blog/weekly.xml) in
 
 If your client asks for OAuth scopes, use `springroll:read` for lookup and status and `springroll:deploy` for deployment. Sharing in chat also uses `springroll:write` for the proposal and `springroll:confirm` for submission after your approval. Only administrators who manage members need `springroll:admin` to send a new workspace invitation. Other owners can request an invitation. Sharing with existing members or groups requires no admin scope.
 
-The local Codex and Claude Code plugins require Node 24. Their stdio bridge starts in a private guest workspace and offers `localProject` for the open folder. A new guest on the packaged defaults reviews a proposal before deployment. For a team app, ask “Connect my team workspace” before sending source. Check the workspace and grant **Deploy when I ask** during sign-in if you want eligible builds to start on request.
+The local Codex and Claude Code plugins require Node 24. Their stdio bridge starts in a private guest workspace and offers `localProject` for the open folder. Guest builds can go directly to Production. For a team app, ask “Connect my team workspace” before sending source. Check the workspace during sign-in.
 
 Use the plain-language request in any connected client. The shortcut `/springroll deploy` requires the SpringRoll skill. If the client lacks access to your folder, use the local plugin or supply a supported repository and exact pushed revision. Verify the intended app before updating it.
 
@@ -55,10 +55,10 @@ After a guest deployment, ask “Open my app.” SpringRoll opens a private laun
 Install the SpringRoll local plugin in Codex or use the included helper from this checkout.
 
 ```sh
-codex mcp add springroll -- node /absolute/path/to/springroll-skill/packages/guest-agent/bin.mjs mcp --client codex --allow-automatic-deploy
+codex mcp add springroll -- node /absolute/path/to/springroll-skill/packages/guest-agent/bin.mjs mcp --client codex
 ```
 
-The flag lets a new guest profile start eligible builds on request, including direct Production releases. Omit it to require review. Existing profiles retain their original permission. Restart in your app’s folder. The local plugin can upload a selected directory directly, including edits you have yet to commit. Review files for secrets and add exclusions to `.springrollignore` before asking to deploy. [Local project and account details](https://github.com/springroll-dev/springroll-skill/blob/main/packages/guest-agent/README.md)
+Restart in your app’s folder. The local plugin can upload a selected directory directly, including edits you have yet to commit. Review files for secrets and add exclusions to `.springrollignore` before asking to deploy. [Local project and account details](https://github.com/springroll-dev/springroll-skill/blob/main/packages/guest-agent/README.md)
 
 ## Install in Claude Code
 
@@ -123,8 +123,7 @@ Each permission is optional. Reconnect with the permissions you intend to use. S
 | Permission | Capability |
 | --- | --- |
 | `springroll:read` | Discover available data products, managed app connections and current app permissions. |
-| `springroll:deploy` | Propose deployments and release changes. |
-| `springroll:deploy:automatic` | Start eligible deployments on request. Requires deploy permission and explicit opt-in. |
+| `springroll:deploy` | Start eligible builds on request, prepare a plan or propose release changes. |
 | `springroll:write` | Prepare record changes, shares and collaboration requests. |
 | `springroll:admin` | Inspect workspace settings and propose administrative changes your role permits. |
 | `springroll:connect` | Prepare and submit independently reviewed app requests, including requests in a deployment manifest. |

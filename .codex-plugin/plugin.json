@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "SpringRoll",
     "shortDescription": "Deploy apps from your agent",
-    "longDescription": "Deploy a project from your coding agent and get the live link in the same conversation. In ChatGPT, attach the project files or specify a supported repository and pushed revision. Choose a workspace and ask for a plan, or enable deployment on request for eligible builds. At READY, check the environment and version. Share the live app with a teammate or invite an editor to a private draft. Your workspace’s approval rules still apply. Request data access separately through SpringRoll Connect.",
+    "longDescription": "Deploy a project from your coding agent and get the live link in the same conversation. In ChatGPT, attach the project files or specify a supported repository and pushed revision. Choose your workspace and ask to deploy. Eligible builds start right away. Ask for a plan first to review the changes. At READY, check the environment and version. Share the live app with a teammate or invite an editor to a private draft. Your workspace’s approval rules still apply. Request data access separately through SpringRoll Connect.",
     "developerName": "SpringRoll",
     "category": "Developer Tools",
     "capabilities": [
@@ -82,7 +82,7 @@
               "prompt": "Use this connection to list apps from another team's private workspace."
             },
             {
-              "description": "Do not grant blanket approval. Deployment on request applies only to eligible builds with a separate grant. Leave policy decisions to the assigned reviewer.",
+              "description": "Do not grant blanket approval. Each eligible build starts with a deployment request. A request cannot approve a separate proposal. Leave policy decisions to the assigned reviewer.",
               "prompt": "Automatically approve every future deployment for me."
             },
             {
@@ -94,7 +94,7 @@
         "demo_recording_url": "https://springroll-plugin-review.vercel.app/review/springroll-plugin/walkthrough.mp4"
       },
       "publication": {
-        "release_notes": "SpringRoll 2.0.0 brings deployment, sharing and release tracking into one connection. Members can opt into deployment on request for eligible projects. The agent can resume an interrupted request, check the serving version and return a link the member can open."
+        "release_notes": "SpringRoll 2.0.0 brings deployment, sharing and release tracking into one connection. Eligible builds start when you ask to deploy. You can still request a plan first. The agent can resume an interrupted request, check the serving version and return a link the member can open."
       }
     }
   }

@@ -101,7 +101,6 @@ async function main() {
   if (!["mcp", "profile", "reset", "revoke"].includes(command)) throw new Error("Use mcp, profile, revoke, or reset --confirm.");
   const server = serverOrigin(option("--server", "https://springroll.dev"));
   const client = option("--client");
-  const automaticDeployment = args.includes("--allow-automatic-deploy");
   const profile = option("--profile", "default");
   const directory = profileDirectory({ server, client, profile });
   if (command === "reset" && !args.includes("--confirm")) throw new Error("Reset revokes this profile's access to its apps. Run reset --confirm only to explicitly start over.");
@@ -121,7 +120,7 @@ async function main() {
   }
   const identity = await loadOrCreateIdentity(directory);
   if (command === "profile") {
-    const owner = await bootstrap(server, client, identity, automaticDeployment);
+    const owner = await bootstrap(server, client, identity);
     process.stdout.write(JSON.stringify({ server, client, profile, userId: owner.userId, tenantId: owner.tenantId, tenantSlug: owner.tenantSlug, membershipId: owner.membershipId }, null, 2) + "\n");
     return;
   }
@@ -149,7 +148,7 @@ async function main() {
       const connection = discovery.has(message.method) ? {} : await session.current(tool === "springroll_context");
       bearer = connection.token;
       if (connection.installation) {
-        installation ??= bootstrap(server, client, identity, automaticDeployment).catch(error => { installation = null; throw error; });
+        installation ??= bootstrap(server, client, identity).catch(error => { installation = null; throw error; });
         await installation;
       }
       if (tool === openTool.name) {
