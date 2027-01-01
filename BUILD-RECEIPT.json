@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pluginVersion": "2.0.0",
-  "sourceCommit": "3cad43b12eaaed049c5180df7f7a833aabc19fe6",
+  "sourceCommit": "099b162e4f61ec936220cf868ebd98648aa0d16a",
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
     "sha256": "2a92195aa61bdd9e49af48f7fe1be62fc9af15802402a73a77d22ccd039fa473"
@@ -34,7 +34,7 @@
     "packages/guest-agent/project.mjs": "a788cfd621350aaa2c8654a2335874ce06877324ed5f1a3de3305e6ee45f9106",
     "packages/guest-agent/workspace.mjs": "4f631401e889bd87660e8c0ca6d6c2cbdcff3cb4492f470dc05e06cfd5db9406",
     "skills/get-started/SKILL.md": "31170ef16e3cedd0351a76dd1de3c5c47c8077ed24d58443fef6bded98043f1b",
-    "skills/springroll/SKILL.md": "b7be2db816fbd59285ac407d71c8d7801899dde61a47125d9b8116545e4e3c05",
+    "skills/springroll/SKILL.md": "b8a1c5dc167c33c9c46095881ec2341f796756b90d46116b218e4fec8d9efbbc",
     "skills/springroll/assets/sdk/springroll-chat-actions-0.1.0.tgz": "2a92195aa61bdd9e49af48f7fe1be62fc9af15802402a73a77d22ccd039fa473",
     "skills/springroll/assets/templates/docker-postgres.json": "b6c8828ab46c599da36383ee641c0ea2f64c65793b8ef17c0ff8fc15f370c976",
     "skills/springroll/assets/templates/next-postgres.json": "e1793b17cb228425304f004cf1c0c7986f165f960ca0798bf9f0a0f5ab66f93a",
