@@ -5,6 +5,8 @@ description: Deploy the current project from a coding agent and return the live 
 
 # SpringRoll
 
+Write for someone using SpringRoll for the first time. Start with what happened and what they can do next. Ask one short question at a time. At READY put the app link first, then the workspace, environment and version. Use everyday words such as “live app” and “private draft”. Keep tool names, internal IDs, source hashes and logs in details unless asked or needed for a decision. Distinguish “Request sent” from “Access confirmed”. Name the reviewer only when verified. Never imply an email was delivered from a queued request.
+
 For a deployment request, use the active project. If the prompt includes a setup guide, reuse the working SpringRoll connection. Follow the guide only if setup is missing. If the source and workspace are clear, call `springroll_deploy_project` with one fresh idempotency key for the request. Do not ask for a plan review up front. SpringRoll checks the connection, source and workspace policy, then automatically selects approved hosting for the workload. At READY return the checked link with the workspace, environment and version in this conversation. Omit provider and plan names from routine updates and receipts. Include them when requested or needed for a review, cost, risk or blocker. A link alone grants no access.
 
 Check the advertised source options. Without `localProject`, a hosted connection cannot read the member’s folder. Use a supported HTTPS repository with its exact pushed revision in `ref`, a file map or a native ChatGPT attachment. Ask for missing source before deploying. For a lost response use `springroll_resume` and `springroll_status` before retrying. Preserve the original key and source for an identical retry.
