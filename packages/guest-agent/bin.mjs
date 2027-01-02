@@ -26,9 +26,21 @@ const openTool = {
 
 const deployTools = new Set(["springroll_deploy_project", "springroll_prepare_deploy"]);
 
-function advertise(result) {
+const reviewTool = {
+  name: "springroll_review_in_chat", title: "Show me this sharing request",
+  description: "After springroll_reviews, open one assigned Can use request for the human reviewer to decide privately. Pass only its ID. Never choose a decision, request a code, or retry a cancelled review.",
+  inputSchema: { type: "object", properties: { approvalRequestId: { type: "string", format: "uuid" } }, required: ["approvalRequestId"], additionalProperties: false },
+  annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: true },
+};
+
+function advertise(result, forms) {
   if (!result?.tools) return;
-  result.tools = result.tools.filter(tool => tool.name !== "springroll_authorize_upload");
+  result.tools = result.tools.filter(tool => !["springroll_authorize_upload", "springroll_review_decision"].includes(tool.name));
+  const reviews = result.tools.find(tool => tool.name === "springroll_reviews");
+  if (reviews && forms) {
+    reviews.description += " When confirmHere is true open springroll_review_in_chat for the human to choose.";
+    result.tools.push(reviewTool);
+  }
   for (const deploy of result.tools.filter(tool => deployTools.has(tool.name))) {
     delete deploy.inputSchema.properties.archive;
     delete deploy.inputSchema.properties.uploadAuthorization;
@@ -132,15 +144,69 @@ async function main() {
   // protocol without presenting the credential to the model or stdout.
   const input = createInterface({ input: process.stdin, crlfDelay: Infinity });
   const pending = new Set();
+  let forms = false, prompt, ended = false;
+  // The model can ask to display a request. Only a matching reply from the
+  // host's native decision form supplies a choice. There is no code field.
+  async function reviewInChat(message, connection, args) {
+    const id = args.approvalRequestId;
+    if (!forms || connection.installation || typeof id !== "string" || !/^[a-f0-9-]{36}$/i.test(id) || Object.keys(args).length !== 1)
+      throw new Error("Choose one request in your connected review account. Only the reviewer can decide.");
+    const data = await privateTool(server, connection, "springroll_reviews", { approvalRequestId: id });
+    const item = data?.shareReviews?.[0];
+    if (item?.approvalRequestId !== id || item.permission !== "Can use" || !/^[a-f0-9]{64}$/.test(item.revision))
+      throw new Error("Check your assigned sharing requests again.");
+    if (item.confirmHere !== true)
+      throw new Error("Reconnect as the reviewer and enable Can use reviews in chat, or use the private SpringRoll review card. Keep codes out of chat.");
+    if (prompt || ended) throw new Error("Finish any open review first.");
+    const label = value => {
+      if (typeof value !== "string" || !value.trim() || value.length > 500 || /[\p{Cc}\p{Cf}]/u.test(value))
+        throw new Error("This request cannot be displayed safely. Check with the owner.");
+      return JSON.stringify(value);
+    };
+    const summary = ["Can use the live app only", "Workspace " + label(item.workspace), "App " + label(item.applicationName),
+      "Recipient " + label(item.recipient), "Your choice takes effect when submitted."].join("\n");
+    const selection = await new Promise(resolve => {
+      const formId = randomUUID();
+      const finish = result => { clearTimeout(timer); prompt = undefined; resolve(result); };
+      const timer = setTimeout(() => finish(), 90_000);
+      prompt = { id: formId, requestId: message.id, finish };
+      process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: formId, method: "elicitation/create", params: {
+        mode: "form", message: summary, requestedSchema: { type: "object", properties: {
+          decision: { type: "string", title: "Your decision", enum: ["Leave pending", "Approve", "Decline"] },
+        }, required: ["decision"] },
+      } }) + "\n");
+    });
+    const decision = selection?.action === "accept" ? selection.content?.decision : undefined;
+    if (decision !== "Approve" && decision !== "Decline") return answer(message, "No decision submitted. Leave this request pending.");
+    const current = await session.current(false);
+    if (current.binding !== connection.binding) throw new Error("Your account changed. Check your requests again.");
+    const receipt = await privateTool(server, current, "springroll_review_decision", {
+      approvalRequestId: id, revision: item.revision, confirmHere: true,
+      choice: decision === "Approve" ? "APPROVE" : "REJECT",
+    }).catch(() => null);
+    if (!receipt?.recorded) throw new Error("Check the current request status before trying again. A decision could not be verified.");
+    return answer(message, receipt.status === "APPROVED" ? "Approved. The owner can verify live access."
+      : receipt.status === "REJECTED" ? "Declined." : "Decision recorded. Other reviewers still need to respond.");
+  }
   async function forward(line) {
     let message;
     let bearer, destination, archiveText, uploadAuthorization, forwarded = false;
     try {
       message = JSON.parse(line);
+      if (!message.method) {
+        if (prompt && message.id === prompt.id) prompt.finish(message.error ? undefined : message.result);
+        return;
+      }
+      if (message.method === "initialize") forms = !!message.params?.capabilities?.elicitation?.form;
+      if (message.method === "notifications/cancelled" && prompt && message.params?.requestId === prompt.requestId) {
+        prompt.finish();
+        return;
+      }
       const tool = message.method === "tools/call" ? message.params?.name : null;
       const input = message.params?.arguments ?? {};
       if (tool === "springroll_authorize_upload" || (deployTools.has(tool) &&
           (input.archive !== undefined || input.uploadAuthorization !== undefined))) throw new Error("Use localProject to upload a local project directly.");
+      if (tool === "springroll_review_decision") throw new Error("Only the reviewer's private form can submit a decision.");
       if (tool === switchTool.name) {
         await session.switchTo(input.action);
         return answer(message, "Connection selected. Call springroll_context now and check the workspace, role and permissions before continuing.");
@@ -151,6 +217,7 @@ async function main() {
         installation ??= bootstrap(server, client, identity).catch(error => { installation = null; throw error; });
         await installation;
       }
+      if (tool === reviewTool.name) return await reviewInChat(message, connection, input);
       if (tool === openTool.name) {
         if (!connection.installation || (await installation).identityKind === "REGISTERED") throw new Error("Use the authorized launch link from the connected account.");
         const response = await fetch(new URL("/api/guest/launch", server), {
@@ -190,7 +257,7 @@ async function main() {
         const result = await response.text();
         if (result && message.id !== undefined) {
           const reply = JSON.parse(result);
-          if (message.method === "tools/list") advertise(reply.result);
+          if (message.method === "tools/list") advertise(reply.result, forms);
           if ((destination || tool === "springroll_status") && reply.result && !reply.result.isError) {
             // Cache failures must never hide a receipt or encourage another write.
             await destinations.observe(connection.binding, destination, reply.result.structuredContent?.data).catch(() => {
@@ -232,6 +299,8 @@ async function main() {
     pending.add(request);
     void request.finally(() => pending.delete(request));
   }
+  ended = true;
+  prompt?.finish();
   await Promise.all(pending);
 }
 main().catch(error => { process.stderr.write(error.message + "\n"); process.exitCode = 1; });

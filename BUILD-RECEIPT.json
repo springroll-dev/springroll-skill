@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pluginVersion": "2.0.0",
-  "sourceCommit": "0c1560fbd0edeb0c1e29adf7e516571b78d8f235",
+  "sourceCommit": "9bce4d4ae63c620f61d0764ed9c34b1560a1ed45",
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
     "sha256": "4eea4072542217ff7e4e47c58e14ec08cf04941c4bc5c152d8cdf1314ca87287"
@@ -28,7 +28,7 @@
     "delegated-chatgpt-confirmation.md": "5a7ca1a00c939a17db921322613747154245231eaef673960fa9fef872e42bc1",
     "mcp.json": "e5ee9bdc435d3a268f97f73e6bb33d9543fe84f7a6f1eaf1691bde083a65b454",
     "packages/guest-agent/README.md": "da458fcccaf5244dfd421c2d1a9ca252c56214c6f2c03ff67f2ddb2ad119ae4b",
-    "packages/guest-agent/bin.mjs": "814a6803dfcc584d88560534c2aa326bdfcf1b3051c2eb877fe9965d6fbdf1e0",
+    "packages/guest-agent/bin.mjs": "b0ef4794ab0f23302899f17d35d670cad35783790903c2b2b97b1d3a7e41e2a4",
     "packages/guest-agent/destination.mjs": "f45c923f306a62d518ad564ed0a50b193060d5c8c28cf25cf6072fbfd33711c0",
     "packages/guest-agent/identity.mjs": "4aa8062d8f8918affadeda690d853e94db4e4478cbbd2fbd799420534ae20675",
     "packages/guest-agent/project.mjs": "a788cfd621350aaa2c8654a2335874ce06877324ed5f1a3de3305e6ee45f9106",
