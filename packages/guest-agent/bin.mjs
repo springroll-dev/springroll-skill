@@ -266,7 +266,7 @@ async function main() {
           }
           if (message.method === "initialize" && reply.result) {
             reply.result.instructions = (reply.result.instructions ?? "") +
-              " This local bridge starts in a persistent personal guest workspace. For team work use springroll_switch_workspace to connect once and verify springroll_context. Use localProject for authorized local uploads and springroll_open_app for private guest launches. Never copy an archive, credential or sign-in link into chat.";
+              " For a local project use this connection throughout. Do not probe or reconnect a second hosted app when this bridge is available. A new local profile starts in a persistent personal guest workspace. For team work use springroll_switch_workspace to connect once and verify springroll_context. Use localProject for authorized local uploads and springroll_open_app for private guest launches. Never copy an archive, credential or sign-in link into chat.";
           }
           let text = JSON.stringify(reply);
           if (bearer) text = text.replaceAll(bearer, "[redacted]");

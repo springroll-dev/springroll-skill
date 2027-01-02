@@ -9,8 +9,17 @@ on SpringRoll servers running the matching release and migrations.
 
 ## Use it in your project
 
-The packaged Codex and Claude Code plugins include this helper. Start the
-client in the project folder. For a team app, connect the team workspace first.
+The packaged Codex and Claude Code plugins include this helper. If you
+also have the web app connected, use this local plugin for the open folder.
+An invited teammate can choose **Join and connect** with their invited email.
+
+In Codex, an assigned reviewer can opt in to one hour of **Can use**
+decisions on a trusted connection. This lets the client submit those
+decisions without an extra email code. Ask to see the sharing request.
+The form starts at **Leave pending**. Check the team, app and recipient
+before choosing **Approve** or **Decline**. Never paste a code in chat.
+If the client has no decision form, use the private review card instead.
+Start the client in the project folder. For a team app, connect the team workspace first.
 Ask “Deploy this project with SpringRoll. If SpringRoll isn’t connected, follow https://springroll.dev/platform/deploy.md to help me set it up. Return the live link here.”
 Eligible builds start when you ask. Direct releases go to Production.
 Staged releases start in Development.
