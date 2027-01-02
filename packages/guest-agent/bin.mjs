@@ -32,7 +32,7 @@ function advertise(result) {
   for (const deploy of result.tools.filter(tool => deployTools.has(tool.name))) {
     delete deploy.inputSchema.properties.archive;
     delete deploy.inputSchema.properties.uploadAuthorization;
-    deploy.inputSchema.properties.localProject = { type: "string", description: "Project folder inside this workspace, usually '.', a relative HTML file to serve as index.html or an explicitly selected project ZIP. Check ZIP contents before sending it intact. Uploads directly after user authorization. Omit repositoryUrl, files, archive and sourceFile." };
+    deploy.inputSchema.properties.localProject = { type: "string", description: "Use \".\" for the current project folder. Never pass an absolute path. For a selected subfolder, HTML file or ZIP, use its path relative to the project root. Check ZIP contents before sending it intact. Uploads directly after user authorization. Omit repositoryUrl, files, archive and sourceFile." };
     deploy.description += " Use localProject for a local folder. Omit name, slug and application to reuse its saved app on this connection or infer a first name.";
   }
   if (!result.nextCursor) result.tools.push(switchTool, openTool);
