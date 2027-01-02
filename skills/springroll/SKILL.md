@@ -34,7 +34,7 @@ When a connection expires, reconnect as the same member, return to the same conv
 
 An invited teammate can sign in with their invited email, check the workspace and role, and choose **Join and connect**. Keep them in the same client after sign-in.
 
-An assigned reviewer can ask “Which sharing requests need me?” in their own connection. Use `springroll_reviews` for targeted Can use requests. If the reviewer opted in to one hour of in-chat decisions on this trusted client, the private card can record their choice directly. In Codex, when `confirmHere` is true and `springroll_review_in_chat` is offered, pass only the request ID and wait for the human to choose. Leave cancelled requests pending. Otherwise use the private card with email verification or offer the personal review link. Never request, fetch or submit a verification code. Never approve for someone else.
+An assigned reviewer can ask “Which sharing requests need me?” in their own connection. Use `springroll_reviews` for targeted Can use requests. Reviewers can opt in for one month on a trusted client. The private card can record their choice directly while `confirmHere` is true. In Codex, when `confirmHere` is true and `springroll_review_in_chat` is offered, pass only the request ID and wait for the human to choose. Leave cancelled requests pending. Otherwise use the private card with email verification or offer the personal review link. Never request, fetch or submit a verification code. Never approve for someone else.
 
 ## Update the same link in chat
 

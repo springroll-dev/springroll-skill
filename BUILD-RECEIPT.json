@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pluginVersion": "2.0.0",
-  "sourceCommit": "333b5574f388b2d67c435f860181fcdb99125b47",
+  "sourceCommit": "b307a8500dfe9091c0d5e32c87ce798327ab9dbd",
   "sdk": {
     "filename": "springroll-chat-actions-0.1.0.tgz",
     "sha256": "4eea4072542217ff7e4e47c58e14ec08cf04941c4bc5c152d8cdf1314ca87287"
@@ -27,14 +27,14 @@
     "claude-review/validation.md": "b9cfa8c2bb8f592ce4a6aaabc6da5782030b6f25ea29277557d7bba26cac86c7",
     "delegated-chatgpt-confirmation.md": "5a7ca1a00c939a17db921322613747154245231eaef673960fa9fef872e42bc1",
     "mcp.json": "e5ee9bdc435d3a268f97f73e6bb33d9543fe84f7a6f1eaf1691bde083a65b454",
-    "packages/guest-agent/README.md": "be371c36de11f2e317e9e185015d3cf5f698e51a80ad798e5dc7f63e658cff44",
+    "packages/guest-agent/README.md": "3207e5c6e9cc88b418a4f25fd902d6b6219ec0483d10be778b27ca362199a605",
     "packages/guest-agent/bin.mjs": "c1c3b0bb4d52b3233521b78b31c049ee1c96cdc8c309b3ad6d1d09a0731d1e24",
     "packages/guest-agent/destination.mjs": "f45c923f306a62d518ad564ed0a50b193060d5c8c28cf25cf6072fbfd33711c0",
     "packages/guest-agent/identity.mjs": "4aa8062d8f8918affadeda690d853e94db4e4478cbbd2fbd799420534ae20675",
     "packages/guest-agent/project.mjs": "a788cfd621350aaa2c8654a2335874ce06877324ed5f1a3de3305e6ee45f9106",
     "packages/guest-agent/workspace.mjs": "4f631401e889bd87660e8c0ca6d6c2cbdcff3cb4492f470dc05e06cfd5db9406",
     "skills/get-started/SKILL.md": "31170ef16e3cedd0351a76dd1de3c5c47c8077ed24d58443fef6bded98043f1b",
-    "skills/springroll/SKILL.md": "95b0ed2c2d4db66c3d41ad0e7680a3d3e7050e673c7ace6c0d4f2e1097c6d55d",
+    "skills/springroll/SKILL.md": "d5fcfb91aebd28f7386a869914222e5dda2bcb733c901b4db73e35511050a582",
     "skills/springroll/assets/sdk/springroll-chat-actions-0.1.0.tgz": "4eea4072542217ff7e4e47c58e14ec08cf04941c4bc5c152d8cdf1314ca87287",
     "skills/springroll/assets/templates/docker-postgres.json": "5b433b3fe1a073aa2d33c74b05625742221e844e6691d84d087224348d16f99b",
     "skills/springroll/assets/templates/next-postgres.json": "06fa43b55cde4bed78ceb3af358730bac0a7285ceac05010569b6d63700c6ff3",
